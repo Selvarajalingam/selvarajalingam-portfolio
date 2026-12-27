@@ -1,5 +1,5 @@
 import { chooseSelect } from "../helpers/select";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import { violations } from "../helpers/axe";
 
 async function enableForm(page: import("@playwright/test").Page) {

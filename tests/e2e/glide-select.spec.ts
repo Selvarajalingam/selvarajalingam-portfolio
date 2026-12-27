@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import { chooseSelect } from "../helpers/select";
 
 test("the subject menu works by keyboard, touch and typeahead inside a narrow screen", async ({ page }) => {

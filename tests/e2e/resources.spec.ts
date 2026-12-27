@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import curation from "../../src/content/github/repositories.json" with { type: "json" };
 
 test("curated repository links survive a failed API without fake counts", async ({ page }) => {

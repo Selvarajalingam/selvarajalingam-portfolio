@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./home.css";
+@import "./intro.css";
 @import "./pages.css";
 @import "./forms.css";
 @import "./glide-select.css";
@@ -78,7 +79,7 @@ html:not(.flow) [data-ground] { background: var(--ground); }
 
 /* Menu */
 .menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--g) max(24px, env(safe-area-inset-bottom)); border: 0; background: #000; color: #fff; overscroll-behavior: contain; }
-.menu[open] { display: grid; grid-template-rows: 76px 1fr auto; animation: menu-in .6s cubic-bezier(.3, 0, .1, 1); }
+.menu[open] { display: grid; grid-template-rows: 76px 1fr auto; animation: menu-in .95s cubic-bezier(.3, 0, .1, 1); }
 .menu::backdrop { background: transparent; }
 @keyframes menu-in { from { clip-path: circle(0 at calc(100% - 60px) 38px); } to { clip-path: circle(150% at calc(100% - 60px) 38px); } }
 .menu-top { display: flex; align-items: center; justify-content: space-between; font-weight: 560; font-size: 16px; }

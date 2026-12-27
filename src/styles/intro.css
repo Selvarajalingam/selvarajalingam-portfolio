@@ -1,0 +1,22 @@
+/* The opening film. The `intro` class is set before first paint by lib/intro.ts; `intro-land` is added
+   as the ball lands and `intro-set` when it comes to rest and the site's own ball takes over. */
+.intro-film { display: none; }
+.intro .intro-film { display: block; position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #000; color: #fff; touch-action: none; }
+.intro.intro-land .intro-film { background: none; pointer-events: none; }
+.film-camera, .film-scenes, .film-scene, .film-camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-scene { display: flex; align-items: center; justify-content: center; visibility: hidden; }
+.film-scene .seat { background: transparent; }
+.film-name { position: absolute; inset: 50% 0 auto; margin: 0; transform: translateY(-50%); text-align: center; font-size: clamp(26px, 3.7vw, 62px); line-height: 1; font-weight: 500; opacity: 0; }
+.film-bar { position: absolute; inset: 0 0 auto; height: 9.5svh; background: #000; }
+.film-bar + .film-bar { inset: auto 0 0; }
+
+/* The homepage waits underneath, then settles in around the landed ball. */
+.intro:not(.intro-land) { overflow: hidden; background: #000; }
+.intro:not(.intro-set) .stage-ball { opacity: 0; }
+.intro:not(.intro-land) .hero .word b { animation: none; transform: translateY(112%); }
+.intro-land .hero .word b { animation: rise .85s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc((4 - var(--i)) * 28ms); }
+.intro-land .site-header { animation: film-fade .75s ease-out .42s both; }
+.intro-land .hero :is(h1, .hero-actions, .verbs) { animation: film-settle .75s cubic-bezier(.2, .8, .2, 1) var(--wait) both; }
+.intro-land .hero h1 { --wait: .5s; } .intro-land .hero-actions { --wait: .6s; } .intro-land .verbs { --wait: .7s; }
+@keyframes film-fade { from { opacity: 0; } }
+@keyframes film-settle { from { opacity: 0; transform: translateY(18px); } }

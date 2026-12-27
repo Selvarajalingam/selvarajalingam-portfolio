@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import { JSDOM } from "jsdom";
 import projects from "../../src/content/projects/index.json" with { type: "json" };
 import ventures from "../../src/content/ventures/index.json" with { type: "json" };

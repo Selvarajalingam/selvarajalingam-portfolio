@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 
 const run = promisify(execFile);
 const cli = ["node_modules/tsx/dist/cli.mjs", "scripts/check-deployment.ts"];

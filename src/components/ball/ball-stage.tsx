@@ -24,6 +24,7 @@ export function BallStage() {
       if (!still) void import("lenis").then(({ default: Smooth }) => {
         if (cancelled || engine.current !== current) return;
         const scroller = new Smooth({ lerp: .115, wheelMultiplier: 1, autoRaf: false }); lenis.current = scroller;
+        if (document.documentElement.classList.contains("intro")) scroller.stop();
         const tick = (now: number) => { scroller.raf(now); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
       }).catch(() => {});
       landOnHash(true);
@@ -58,11 +59,11 @@ export function BallStage() {
     const pause = () => lenis.current?.stop(); const resume = () => lenis.current?.start(); const land = () => landOnHash(true);
     document.addEventListener("click", onClick, true);
     media.addEventListener("change", restart);
-    window.addEventListener("selva:menu-open", pause); window.addEventListener("selva:menu-close", resume); window.addEventListener("selva:arrived", land);
+    window.addEventListener("selva:menu-open", pause); window.addEventListener("selva:menu-close", resume); window.addEventListener("selva:arrived", land); window.addEventListener("selva:intro-end", resume);
     void document.fonts.ready.then(start);
     return () => {
       cancelled = true; clearTimeout(unstick); stop(); document.removeEventListener("click", onClick, true); media.removeEventListener("change", restart);
-      window.removeEventListener("selva:menu-open", pause); window.removeEventListener("selva:menu-close", resume); window.removeEventListener("selva:arrived", land);
+      window.removeEventListener("selva:menu-open", pause); window.removeEventListener("selva:menu-close", resume); window.removeEventListener("selva:arrived", land); window.removeEventListener("selva:intro-end", resume);
     };
   }, [router]);
 

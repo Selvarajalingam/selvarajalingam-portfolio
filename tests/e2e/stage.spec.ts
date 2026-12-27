@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 
 const scrollTo = (page: import("@playwright/test").Page, selector: string, screens: number) => page.evaluate(([target, offset]) => { const el = document.querySelector(target as string)!; window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + Number(offset) * innerHeight, behavior: "instant" }); }, [selector, screens] as const);
 const channels = (page: import("@playwright/test").Page) => page.locator(".stage-bg").evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -77,6 +77,23 @@ test("flat full stops stay in place when WebGL is unavailable", async ({ page })
   await page.goto("/services");
   await expect(page.locator("html")).not.toHaveClass(/ball-on/);
   await expect(page.locator("h1 .seat")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+});
+
+test("the menu closes with its opening animation in reverse", async ({ page }) => {
+  await page.goto("/");
+  const dialog = page.getByRole("dialog", { name: "Site menu" });
+  for (const how of ["button", "escape", "link"]) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await expect.poll(() => dialog.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+    if (how === "button") await page.getByRole("button", { name: "Close menu" }).click();
+    else if (how === "escape") await page.keyboard.press("Escape");
+    else await dialog.getByRole("link", { name: "Work", exact: true }).click();
+    // Still open and shrinking, rather than gone at once.
+    expect(await dialog.evaluate((el) => (el as HTMLDialogElement).open && el.getAnimations().length > 0), how).toBe(true);
+    await expect(dialog).not.toBeVisible();
+  }
+  await expect(page).toHaveURL("/work");
+  await expect(page.locator("body")).not.toHaveCSS("overflow-y", "hidden");
 });
 
 test("menu contains focus, closes on Escape and restores scrolling", async ({ page }) => {

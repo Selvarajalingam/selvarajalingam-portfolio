@@ -30,6 +30,14 @@ Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using i
 ## Motion
 `src/components/ball/engine.ts` derives everything from the scroll position; the list of `data-stop` values is at the top of that file. Internal links flood the screen with the next page's colour (`ball-stage.tsx`). Over long stretches of reading the ball leaves with one heading and arrives with the next, so it never crosses text or form fields.
 
+### Intro film
+
+`src/components/intro/film.ts` plays a 7.7-second opening on the homepage, once per browser tab. The ball is revealed in the dark, bounces through the four chapter colours and lands as the full stop of the live `selva.` below it. The timings are the constants at the top of the file.
+
+- `src/lib/intro.ts` decides before first paint whether it plays. It never plays on other pages, on deep links or with reduced motion. Open `/?intro` to replay it.
+- There is no skip button. Escape jumps to the landing. A slow device jumps there by itself, and if the film cannot start within five seconds the site opens without it.
+- Its code loads only when it is about to play. The ball uses the site's shader, compiled with `FILM` for the extra lighting.
+
 Reduced motion: no floods, no smooth scrolling, nothing pinned. Every section paints its own colour. Without JavaScript or WebGL, flat CSS full stops remain and all content reads normally.
 
 ## Rules

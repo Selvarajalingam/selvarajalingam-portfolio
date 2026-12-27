@@ -43,6 +43,9 @@ function readGround(el: HTMLElement | null | undefined): Ground {
   return { bg: el?.dataset.bg ?? "#cfd1d4", ink: el?.dataset.ink ?? "#080808", mat: Number(el?.dataset.mat ?? 0) as Ground["mat"] };
 }
 
+/** While the intro film hides the page, one warm-up frame is enough. */
+const covered = () => { const state = document.documentElement.classList; return state.contains("intro") && !state.contains("intro-land"); };
+
 export class BallEngine {
   private renderer: ReturnType<typeof createRenderer>;
   private width = 0; private height = 0; private raf = 0; private last: (Point & { scroll: number }) | null = null; private key = "";
@@ -80,7 +83,7 @@ export class BallEngine {
     this.cleanup.push(() => { clearTimeout(timer); observer.disconnect(); removeEventListener("resize", relayout); });
   }
 
-  start() { this.scan(); if (!this.still) this.intro = { kind: "drop", started: performance.now(), from: { x: 0, y: 0, r: 1 }, mat: 0 }; const loop = (now: number) => { this.frame(now); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); }
+  start() { this.scan(); if (!this.still && !document.documentElement.classList.contains("intro")) this.intro = { kind: "drop", started: performance.now(), from: { x: 0, y: 0, r: 1 }, mat: 0 }; const loop = (now: number) => { if (!this.last || !covered()) this.frame(now); this.raf = requestAnimationFrame(loop); }; this.raf = requestAnimationFrame(loop); }
   destroy() { cancelAnimationFrame(this.raf); clearTimeout(this.heroTimer); this.cleanup.forEach((undo) => undo()); }
 
   /** Flood the viewport with the next page's colour. Resolves when it is safe to swap the page. */

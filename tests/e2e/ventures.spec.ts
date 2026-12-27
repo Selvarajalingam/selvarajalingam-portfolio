@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import ventures from "../../src/content/ventures/index.json" with { type: "json" };
 
 test("venture directory links to four factual detail pages and real enquiry destinations", async ({ page }) => {

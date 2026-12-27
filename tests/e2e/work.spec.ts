@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../helpers/test";
 import projects from "../../src/content/projects/index.json" with { type: "json" };
 
 test("search and category compose, survive reload and history, announce and reset", async ({ page }) => {
