@@ -1,67 +1,63 @@
-import { routeMetadata } from "@/lib/seo/routes";
-import { PageStructuredData } from "@/components/seo/structured-data";
+import { Fragment } from "react";
 import Link from "next/link";
 import { content } from "@/lib/content";
+import { about } from "@/lib/content/about";
 import { homepage as home } from "@/lib/content/homepage";
 import { ventureAssociation } from "@/lib/content/ventures";
-import { SculptureVisual } from "@/components/hero/sculpture-visual";
-import { HomeSection } from "@/components/sections/home-section";
 import { githubCuration } from "@/lib/content/github";
-import { GitHubRepositories } from "@/components/resources/github-repositories";
-import { CloudResources } from "@/components/resources/cloud-resources";
-import { ProjectCover } from "@/components/projects/project-cover";
+import { groundProps, grounds } from "@/lib/grounds";
+import { routeMetadata } from "@/lib/seo/routes";
+import { PageStructuredData } from "@/components/seo/structured-data";
+import { Chapter } from "@/components/layout/chapter";
+import { Closing } from "@/components/layout/closing";
+import { Dot, External } from "@/components/type/words";
+import { Hero } from "@/components/home/hero";
+import { ChalkJourney } from "@/components/home/chalk-journey";
+import { Kit } from "@/components/home/kit";
+import { ProjectPanel } from "@/components/projects/project-panel";
 
 export const metadata = routeMetadata("/");
 
 export default function Home() {
-  const { profile } = content;
-  return <><PageStructuredData path="/" />
-    <section id="hero" className="hero shell" aria-labelledby="hero-heading">
-      <div className="hero-introduction"><p>{profile.name}</p><p className="muted identity">{profile.identity}</p></div>
-      <div className="hero-stage"><h1 id="hero-heading">{profile.hero}</h1><SculptureVisual /></div>
-      <div className="hero-bottom"><p className="tagline">{profile.tagline}</p><div className="flex flex-wrap gap-3">
-        <Link className="button button-primary" href="/connect">Let&apos;s connect</Link>
-        <a className="button button-secondary" href="#selected-work">Explore my work</a>
-      </div></div>
-    </section>
-    <HomeSection id="introduction" label="A little introduction" heading={home.introduction.heading}>
-      <p className="lead-copy">{home.introduction.body}</p><Link className="text-link" href="/about">More about me</Link>
-    </HomeSection>
-    <HomeSection id="selected-work" label="Featured work" heading="Ideas, put into practice." className="featured-section">
-      <div className="section-lead"><p className="muted">A selection of independently developed software projects.</p><Link className="text-link" href="/work">Explore all work</Link></div>
-      <div className="featured-grid">{home.featured.map((reference) => { const project = content.projects.find((record) => record.slug === reference.slug)!; return <article className="featured-project" key={project.slug}>
-        <ProjectCover project={project} /><div className="featured-project-copy"><p className="project-context">{reference.context}</p><h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3><p className="muted">{project.summary}</p><Link className="text-link project-story-link" href={`/work/${project.slug}`}>Explore project<span className="sr-only">: {project.title}</span></Link></div>
-      </article>; })}</div>
-      <GitHubRepositories repositories={githubCuration.repositories.map(({ name, url }) => ({ name, url }))} profileUrl={githubCuration.profileUrl} />
-    </HomeSection>
-    <HomeSection id="what-i-do" label="What I do" heading="From a question to something useful.">
-      <div className="service-pillars">{home.services.map((service) => <div key={service.title}><h3>{service.title}</h3><p className="muted">{service.body}</p></div>)}</div>
-      <Link className="text-link" href="/services">Ways to work together</Link>
-    </HomeSection>
-    <HomeSection id="journey" label="My journey" heading="Learn. Share. Build. Repeat.">
-      <ol className="journey-list">{home.journey.map((step) => <li key={step.title}><h3>{step.title}</h3><p className="muted">{step.body}</p></li>)}</ol>
-      <Link className="text-link" href="/experience">Explore my journey</Link>
-    </HomeSection>
-    <HomeSection id="impact" label="Impact & experience" heading={home.impact.heading}>
-      <p className="lead-copy">{home.impact.body}</p><blockquote>{home.introduction.philosophy}</blockquote>
-    </HomeSection>
-    <HomeSection id="skills" label="Technical skills" heading="A toolkit that keeps growing.">
-      <div className="skills-list">{home.skills.map((skill) => <details key={skill.title}><summary>{skill.title}<span aria-hidden="true" className="disclosure-symbol" /></summary><p className="muted">{skill.body}</p></details>)}</div>
-      <p className="section-note muted">Java and Spring Boot are areas I&apos;m actively strengthening.</p>
-    </HomeSection>
-    <HomeSection id="cloud" label="AWS & cloud" heading={home.cloud.heading}>
-      <p className="learning-status">{home.cloud.credential}</p><CloudResources resources={content.resources} emptyState={home.cloud.emptyState} />
-    </HomeSection>
-    <HomeSection id="ventures" label="Business & ventures" heading="Building with a product perspective.">
-      <div className="venture-introduction"><p className="lead-copy">{ventureAssociation.organisation}</p><p className="venture-role">{ventureAssociation.title}</p><p className="muted">{ventureAssociation.summary}</p></div>
-      <ul className="venture-names">{content.ventures.map((venture) => <li key={venture.slug}><Link className="text-link" href={`/ventures/${venture.slug}`}>{venture.title}</Link>{venture.website.status === "coming-soon" && <span className="muted">Website coming soon</span>}</li>)}</ul>
-      <Link className="text-link" href="/ventures">Explore the ventures</Link>
-    </HomeSection>
-    <HomeSection id="lab" label="The Lab" heading={home.lab.heading}>
-      <p className="muted empty-copy">{content.lab.length ? home.lab.publishedIntro : home.lab.emptyState}</p><Link className="text-link" href="/lab">Visit The Lab</Link>
-    </HomeSection>
-    <HomeSection id="connect" label="Let's connect" heading={home.connect.heading} className="connect-section">
-      <p className="lead-copy">{home.connect.body}</p><p className="muted empty-copy">{home.connect.availability}</p><Link className="button button-primary" href="/connect">Let&apos;s connect</Link>
-    </HomeSection>
-  </>;
+  const featured = home.featured.map(({ slug }) => content.projects.find((project) => project.slug === slug)!);
+  const more = content.projects.filter((project) => !project.featured);
+  return <div className="has-chapters"><PageStructuredData path="/" />
+    <Hero />
+
+    <Chapter id="teach" ground="board" />
+    <div {...groundProps(grounds.board)}>
+      <section className="sec grid12" id="introduction"><Dot>{home.introduction.heading}</Dot><p className="lead-copy side">{home.introduction.body}</p></section>
+      <section id="journey" aria-label="My journey"><ChalkJourney steps={home.journey} /></section>
+      <section className="sec" id="learning"><Dot>{about.headline}</Dot>
+        <dl className="facts"><div><dt>{about.education.field}</dt><dd>{about.education.institution}</dd></div><div><dt>{about.cloudLearning.title}</dt><dd>{about.cloudLearning.status}</dd></div><div><dt>{about.coursework.subject}</dt><dd>{about.coursework.platform}, {about.coursework.status.toLowerCase()}</dd></div></dl>
+        <p className="say">{home.introduction.philosophy}</p><p className="after"><Link className="go" href="/about">More about me</Link></p></section>
+    </div>
+
+    <Chapter id="build" ground="steel" />
+    <div {...groundProps(grounds.steel)}>
+      <section id="selected-work" aria-labelledby="work-heading"><div className="sec grid12"><Dot id="work-heading">Ideas, put into practice.</Dot><p className="lead-copy side">A selection of independently developed software projects.</p></div>
+        <div className="panels">{featured.map((project) => <ProjectPanel key={project.slug} project={project} />)}</div></section>
+      <section className="sec" id="archive"><h2 className="big">More projects</h2>
+        <ul className="rows" data-stop="rail">{more.map((project) => <li key={project.slug}><h3><Link href={`/work/${project.slug}`}>{project.title}</Link></h3><p>{project.summary}</p></li>)}</ul>
+        <p className="after"><Link className="go" href="/work">All ten projects</Link>, or see selected code on <External href={githubCuration.profileUrl}>GitHub</External>.</p></section>
+      <section className="sec tight" id="toolkit"><Dot>A toolkit that keeps growing.</Dot><Kit categories={content.skills} /></section>
+    </div>
+
+    <Chapter id="create" ground="lacquer" />
+    <div {...groundProps(grounds.lacquer)}>
+      <section className="sec" id="ventures"><Dot>Building with a product perspective.</Dot>
+        <div className="role"><p>{ventureAssociation.title.split(" | ").map((title) => <Fragment key={title}>{title}<br /></Fragment>)}{ventureAssociation.organisation}</p><p>{ventureAssociation.summary}</p></div>
+        <ul className="rows" data-stop="rail">{content.ventures.map((venture) => <li key={venture.slug}><h3><Link href={`/ventures/${venture.slug}`}>{venture.title}</Link></h3><p>{venture.website.status === "available" ? venture.status : `${venture.status}, website coming soon`}</p></li>)}</ul></section>
+      <section className="sec tight" id="what-i-do"><Dot>From a question to something useful.</Dot>
+        <div className="svc">{content.services.map((service) => <div key={service.slug}><h3>{service.title}</h3><ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul></div>)}</div>
+        <p className="after"><Link className="go" href="/services">Ways to work together</Link></p></section>
+    </div>
+
+    <Chapter id="innovate" ground="night" />
+    <div {...groundProps(grounds.night)}>
+      <section className="dark" id="lab" data-stop="light"><div><h2 className="lit">{home.lab.heading}</h2><div className="dark-copy"><p>{content.lab.length ? home.lab.publishedIntro : home.lab.emptyState}</p><Link className="go" href="/lab">Visit The Lab</Link></div></div></section>
+      <section className="sec" id="beyond-code"><Dot>Beyond the code</Dot><div className="int">{about.interests.map((interest) => <div key={interest.title}><h3>{interest.title}</h3><p>{interest.body}</p></div>)}</div></section>
+    </div>
+    <Closing />
+  </div>;
 }

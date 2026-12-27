@@ -4,6 +4,8 @@ A complete product, design, engineering, content and deployment brief for the `s
 
 ## Application status
 
+**December 2026: the interface was redesigned.** Read [docs/REDESIGN.md](docs/REDESIGN.md) first; it lists what to replace before launch. The notes below describe the earlier phases.
+
 Phase 12 is in progress. The user deployed the portfolio at `https://selvarajalingam.vercel.app`, and GET-only smoke passed all 23 routes. Confirmed-origin SEO is now configured locally for the next deployment. Noindex remains active, analytics is explicitly disabled and live contact is unavailable without verified configuration. The [release record](docs/RELEASE_RECORD.md) separates live evidence from pending changes and owner/provider checks; [owner handover](docs/OWNER_HANDOVER.md) covers ongoing operation.
 
 Phases 0–11 are implemented and tested locally within supplied facts, including content pages, resilient GitHub metadata, contact flow, SEO/analytics infrastructure and responsive/accessibility/security hardening. Lab/cloud resources remain empty. Live email, genuine project/venture assets and fuller verified stories remain release follow-ups. See [local development](docs/LOCAL_DEVELOPMENT.md), [hardening evidence](docs/PHASE_11_AUDIT.md) and [phase checkpoints](docs/PHASE_CHECKPOINTS.md).

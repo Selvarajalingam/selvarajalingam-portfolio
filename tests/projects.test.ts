@@ -7,11 +7,11 @@ describe("project discovery", () => {
   it("contains all ten real records and preserves the four flagship priorities", () => {
     const ordered = filterProjects(content.projects, { query: "", category: "All", technology: "All", sort: "featured" });
     expect(ordered).toHaveLength(10);
-    expect(ordered.slice(0, 4).map((project) => project.title)).toEqual(["Research Hub", "Alumni Portal", "Hearth", "WaterBuddy"]);
+    expect(ordered.slice(0, 4).map((project) => project.title)).toEqual(["Research Hub", "Alumni Connect", "Hearth", "WaterBuddy"]);
   });
   it("composes category, technology and case-insensitive text search", () => {
     const result = filterProjects(content.projects, { query: " ALUMNI ", category: "Java Development", technology: "Spring Boot", sort: "featured" });
-    expect(result.map((project) => project.slug)).toEqual(["alumni-portal"]);
+    expect(result.map((project) => project.slug)).toEqual(["alumni-connect"]);
   });
   it("returns an empty result for incompatible filters without changing source order", () => {
     const before = JSON.stringify(content.projects);

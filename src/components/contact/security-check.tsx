@@ -38,5 +38,5 @@ export function SecurityCheck({ siteKey, onToken }: { siteKey: string; onToken: 
       if (widget !== undefined) { try { api?.remove(widget); } catch { /* Unmount must preserve the form. */ } }
     };
   }, [siteKey, onToken, attempt]);
-  return <div className="contact-security"><p>Security check</p><div ref={container} />{failed && <div role="alert"><p>The security check expired or could not load. Retry or use the email link.</p><button className="utility-button" type="button" onClick={() => { setFailed(false); onToken(""); setAttempt((value) => value + 1); }}>Retry security check</button></div>}</div>;
+  return <div className="security-check"><p>Security check</p><div ref={container} />{failed && <div role="alert"><p>The security check expired or could not load. Retry or use the email link.</p><button className="plain" type="button" onClick={() => { setFailed(false); onToken(""); setAttempt((value) => value + 1); }}>Retry security check</button></div>}</div>;
 }

@@ -132,7 +132,8 @@ export const portfolioSchema = z.strictObject({
     if (categories.length && (categories.length !== 7 || new Set(categories.map((category) => category.title)).size !== 7)) ctx.addIssue({ code: "custom", message: "Published skills require all seven distinct categories" });
   }),
   experience: collection(experienceSchema),
-  social: z.array(z.strictObject({ label: text, url: httpsUrl })),
+  // `placeholder` marks a stand-in link that is not the owner's real profile yet.
+  social: z.array(z.strictObject({ label: text, url: httpsUrl, placeholder: z.literal(true).optional() })),
   resume: z.strictObject({ src: z.string().regex(/^\/assets\/resume\/[a-zA-Z0-9_-]+\.pdf$/), label: text, status: z.enum(["sample", "approved"]) }).refine((resume) => resume.status !== "sample" || resume.label === "Sample Resume — Updating", "Sample resumes must retain their explicit label").nullable(),
 });
 

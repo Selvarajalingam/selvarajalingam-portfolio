@@ -1,5 +1,7 @@
 # Local development
 
+> Notes about themes, the sculpture and Three.js below describe the interface before December 2026. See [REDESIGN.md](REDESIGN.md).
+
 Use Node 24 LTS and npm. From the repository root:
 
 ```sh

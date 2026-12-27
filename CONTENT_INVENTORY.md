@@ -39,7 +39,7 @@ Confirmed features: facility/instrument listings, availability and booking, book
 Stack supplied: Next.js 16 App Router, TypeScript, PostgreSQL, Prisma, Tailwind CSS 4, shadcn/ui/Radix UI, TanStack Table, JWT, bcryptjs, MinIO S3-compatible storage, Vitest, React Testing Library, Razorpay, Nodemailer.
 Need approved screenshots and architecture validation.
 
-### Alumni Portal
+### Alumni Connect
 URL: https://alumni.raisehub.in/
 Live and actively used by university alumni and administrators. Independently developed end-to-end.
 Features: alumni registration, graduate profiles, job opportunities, events, reunions, networking, donations, announcements, admin dashboard.

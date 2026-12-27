@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { groundProps, grounds } from "@/lib/grounds";
 
 export default function NotFound() {
-  return <><SiteHeader /><main id="main-content" className="shell not-found" tabIndex={-1}><p className="muted">Page not found</p><h1>This page isn’t here.</h1><p>Return home to explore Selvarajalingam&apos;s portfolio.</p><Link className="button button-primary" href="/">Back to home</Link></main><SiteFooter /></>;
+  return <><SiteHeader /><main id="main-content" tabIndex={-1}><div className="lost" data-stop="light" {...groundProps(grounds.night)}><h1 className="lit">This page isn’t here.</h1><div className="actions"><Link className="btn solid" href="/">Back to home</Link><Link className="go" href="/work">Explore my work</Link></div></div></main><SiteFooter /></>;
 }

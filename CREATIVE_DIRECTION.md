@@ -1,43 +1,17 @@
 # Creative Direction
 
-## Overall feeling
-Premium, calm, confident, creative and human. A carefully art-directed digital studio, not a résumé template.
+A confident, tactile portfolio built around one idea: the full stop in `selva.` is an object, and work is only done when it lands.
 
-Avoid generic developer layouts, excessive neon, glass cards everywhere, decorative fake terminals, fake dashboards, unlicensed stock, excessive particles, and 3D on every page.
+## Homepage
+1. **Hero** on silver. The lacquer ball drops in as the full stop of `selva.` The four words preview their chapters on hover.
+2. **teach.** on blackboard green. The chalk ball draws the learning journey.
+3. **build.** on steel. Four project panels; the ball takes a place in each drawing, then opens the approved screens. More projects, then the toolkit.
+4. **create.** on red. Role, ventures and services.
+5. **innovate.** on black. The ball is a light that follows the pointer. The Lab stays honestly empty. Then life beyond the code.
+6. **Closing.** Back to silver, and the ball returns to `selva.`
 
-## Hero
-Deep black canvas, atmospheric violet light, original tactile metallic sculptural form. Headline oversized and editorial with selective violet emphasis. Identity line, concise supporting copy, two CTAs. Sculpture is primary; portrait is secondary and temporary/fictional until user's real photo is supplied. Small project-preview fragments must not compete.
+## Inner pages
+Each opens on its own ground with one very large title. Case studies take the project's colour and hand over to the next project's colour. See `DESIGN_SYSTEM.md`.
 
-## Intro
-Stroke-drawn `selva.` resolves to wordmark, sculpture emerges, then hero reveals. First visit only, skippable, replayable, reduced-motion aware, never blocks content.
-
-## Homepage art direction
-1 Hero: cinematic, generous negative space.
-2 Introduction: calm editorial text.
-3 Featured Work: asymmetric project grid.
-4 Services: three concise pillars.
-5 Journey: timeline.
-6 Impact: typographic statements, verified figures only.
-7 Skills: interactive categorized ecosystem.
-8 AWS/Cloud: resource tiles only when real content exists.
-9 Ventures: four brand-aware product tiles.
-10 Lab: compact teaser with honest empty state.
-11 Connect: large closing invitation.
-
-## Page-specific
-- About: human story, education, experience, skills, compact Beyond the Code.
-- Work: featured-first editorial grid; secondary numbered archive and usable filters.
-- Case study: cinematic project opening, then factual story, architecture, technical detail and lessons.
-- Secondary cases: compact template; don't pad limited facts.
-- Lab: clear statuses, no invented experiments.
-- Ventures: preserve each product's actual logo and palette within shared layout.
-- Services: clean accordion.
-- Experience: timeline with factual contributions.
-- Contact: cinematic but practical form; usability first.
-- Footer: large `selva.`, “Teach. Build. Create. Innovate. Repeat.”, contact, socials, sitemap and privacy.
-
-## Responsive
-Desktop: full editorial layout and 3D if capable.
-Tablet: simplify grids and sculpture.
-Mobile: content-first stack, light assets, touch-friendly controls and accessible navigation.
-Reduced motion: static composition and immediate content.
+## Imagery
+Real, approved screens only. Drawings are labelled as drawings. Never simulate an interface.

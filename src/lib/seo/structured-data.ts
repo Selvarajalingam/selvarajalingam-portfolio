@@ -7,7 +7,7 @@ export function siteStructuredData(config: Publication = publication) {
   if (!config.origin) return null;
   const home = `${config.origin}/`;
   return { "@context": "https://schema.org", "@graph": [
-    { "@type": "Person", "@id": `${home}#person`, name: content.profile.name, url: home, description: content.profile.hero, sameAs: content.social.map((link) => link.url) },
+    { "@type": "Person", "@id": `${home}#person`, name: content.profile.name, url: home, description: content.profile.hero, sameAs: content.social.filter((link) => !link.placeholder).map((link) => link.url) },
     { "@type": "WebSite", "@id": `${home}#website`, name: content.profile.name, url: home, inLanguage: "en", publisher: { "@id": `${home}#person` } },
   ] };
 }

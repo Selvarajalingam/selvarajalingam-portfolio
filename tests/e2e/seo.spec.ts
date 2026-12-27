@@ -67,7 +67,7 @@ test("local/preview pages emit no analytics requests or scripts", async ({ page 
   const tracking: string[] = [];
   page.on("request", (request) => { if (/insights|google-analytics|googletagmanager|vercel-insights/.test(request.url())) tracking.push(request.url()); });
   await page.goto("/connect?email=test-only-sensitive#message");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Let's connect");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Let’s connect.");
   await page.goto("/privacy");
   await expect(page.getByText(publication.origin && publication.webAnalytics && production ? "Vercel Web Analytics is enabled for this production deployment" : "Vercel Web Analytics is disabled in this deployment.", { exact: false })).toBeVisible();
   await expect(page.locator('script[src*="insights"], script[src*="googletagmanager"]')).toHaveCount(0);

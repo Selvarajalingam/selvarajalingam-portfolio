@@ -1,14 +1,18 @@
-import { routeMetadata } from "@/lib/seo/routes";
-import { PageStructuredData } from "@/components/seo/structured-data";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { content } from "@/lib/content";
 import { loadProjectNarrative } from "@/lib/content/project-narratives";
-import { getProjectNavigation, getRelatedProjects } from "@/lib/projects";
-import { ProjectCard } from "@/components/projects/project-card";
-import { ProjectGallery } from "@/components/projects/project-gallery";
+import { getProjectNavigation } from "@/lib/projects";
+import { groundProps, projectGround } from "@/lib/grounds";
+import { routeMetadata } from "@/lib/seo/routes";
+import { PageStructuredData } from "@/components/seo/structured-data";
+import { PageTop } from "@/components/layout/page-top";
+import { Closing } from "@/components/layout/closing";
+import { External } from "@/components/type/words";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
+import { ProjectArt, hasProjectArt } from "@/components/projects/project-art";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -19,22 +23,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> { c
 export default async function ProjectPage({ params }: Props) {
   const project = projectFor((await params).slug);
   const sections = loadProjectNarrative(project);
-  const related = getRelatedProjects(content.projects, project.slug);
   const { previous, next } = getProjectNavigation(content.projects, project.slug);
-  return <div className="project-detail" data-template={project.featured ? "flagship" : "compact"}><PageStructuredData path={`/work/${project.slug}`} />
-    <header className="project-hero shell"><nav aria-label="Breadcrumb"><ol><li><Link href="/work">Work</Link></li><li aria-current="page">{project.title}</li></ol></nav><p className="muted project-kind">{project.featured ? "Featured project" : "Project archive"} · {project.categories.join(" · ")}</p><h1>{project.title}</h1><p className="lead-copy">{project.summary}</p>
-      <dl className="project-facts"><div><dt>My role</dt><dd>{project.role}</dd></div><div><dt>Project status</dt><dd>{project.status}</dd></div></dl>
-      {(project.demoUrl || project.repositoryUrl) && <div className="project-actions">{project.demoUrl && <a className="button button-primary" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Visit project<span className="sr-only"> (opens in a new tab)</span></a>}{project.repositoryUrl && <a className="button button-secondary" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">Source code<span className="sr-only"> (opens in a new tab)</span></a>}</div>}
-    </header>
-    <div className="project-story shell">
-      <nav className="case-index" aria-label="Project sections">{sections.length ? sections.map((section) => <a className="text-link" key={section.id} href={`#${section.id}`}>{section.title}</a>) : <a className="text-link" href="#overview">Overview</a>}{project.architecture && <a className="text-link" href="#architecture">Architecture</a>}{project.featured && <a className="text-link" href="#visuals">Visuals</a>}</nav>
-      <div className="case-body">{sections.length ? sections.map((section) => <section className="case-section" id={section.id} key={section.id} aria-labelledby={`${section.id}-heading`}><h2 id={`${section.id}-heading`}>{section.title}</h2>{section.blocks.map((block, index) => block.type === "paragraph" ? <p key={index}>{block.text}</p> : <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>)}</section>) : <section className="case-section" id="overview" aria-labelledby="overview-heading"><h2 id="overview-heading">Overview</h2><p>{project.overview ?? project.summary}</p></section>}
-        {project.technologies.length > 0 && <section className="case-section" aria-labelledby="technologies-heading"><h2 id="technologies-heading">Technologies at a glance</h2><ul className="technology-tags">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></section>}
-        {project.architecture && <section className="case-section" id="architecture" aria-labelledby="architecture-heading"><h2 id="architecture-heading">Architecture</h2><ArchitectureDiagram graph={project.architecture} /></section>}
-        {project.featured && <section className="case-section" id="visuals" aria-labelledby="visuals-heading"><h2 id="visuals-heading">Visuals</h2><ProjectGallery images={project.gallery} /></section>}
-      </div>
-    </div>
-    <section className="related-projects shell" aria-labelledby="related-heading"><h2 id="related-heading">More to explore.</h2><div className="related-grid">{related.map((record) => <ProjectCard key={record.slug} project={record} />)}</div><Link className="text-link" href="/work">Back to Work</Link></section>
-    <nav className="project-pagination shell" aria-label="Project navigation">{previous ? <Link href={`/work/${previous.slug}`} rel="prev"><span className="muted">Previous project</span><span>{previous.title}</span></Link> : <span />}{next && <Link href={`/work/${next.slug}`} rel="next"><span className="muted">Next project</span><span>{next.title}</span></Link>}</nav>
-  </div>;
+  return <><div className="case" data-template={project.featured ? "flagship" : "compact"} {...groundProps(projectGround(project.slug))}><PageStructuredData path={`/work/${project.slug}`} />
+    <PageTop title={project.title} before={<nav className="crumbs" aria-label="Breadcrumb"><Link href="/work">Work</Link></nav>}><p className="lead-copy">{project.summary}</p>
+      {(project.demoUrl || project.repositoryUrl) && <div className="actions">{project.demoUrl && <External className="btn solid" href={project.demoUrl}>Visit project</External>}{project.repositoryUrl && <External className="btn" href={project.repositoryUrl}>Source code</External>}</div>}</PageTop>
+    {project.gallery ? <div className="case-art">{project.gallery.map((image, index) => <figure className="case-devices" key={image.src}><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 1240px) 94vw, 1180px" quality={90} priority={index === 0} /><figcaption>{image.caption}</figcaption></figure>)}</div>
+      : hasProjectArt(project.slug) && <div className="case-art" data-stop="art"><ProjectArt slug={project.slug} /></div>}
+    <dl className="case-facts"><div><dt>My role</dt><dd>{project.role}</dd></div><div><dt>Project status</dt><dd>{project.status}</dd></div><div><dt>{project.categories.length > 1 ? "Categories" : "Category"}</dt><dd>{project.categories.join(", ")}</dd></div></dl>
+    {sections.length ? sections.map((section) => <section className={section.blocks.some((block) => block.type === "list") ? "case-section wide" : "case-section"} id={section.id} key={section.id} aria-labelledby={`${section.id}-heading`}><h2 id={`${section.id}-heading`}>{section.title}</h2><div>{section.blocks.map((block, index) => block.type === "paragraph" ? <p className="lead-copy" key={index}>{block.text}</p> : <ul className="rows" data-stop="rail" key={index}>{block.items.map((item) => <li key={item}><b>{item}</b></li>)}</ul>)}</div></section>)
+      : <section className="case-section" id="overview" aria-labelledby="overview-heading"><h2 id="overview-heading">Overview</h2><div><p className="lead-copy">{project.overview ?? project.summary}</p></div></section>}
+    {project.technologies.length > 0 && <section className="case-section wide" aria-labelledby="technologies-heading"><h2 id="technologies-heading">Built with</h2><div><ul className="stack">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul></div></section>}
+    {project.architecture && <section className="case-section wide" id="architecture" aria-labelledby="architecture-heading"><h2 id="architecture-heading">Architecture</h2><div><ArchitectureDiagram graph={project.architecture} /></div></section>}
+    <nav aria-label="Project navigation"><p className="prev-row"><Link className="go" href="/work">Back to Work</Link>{previous && <Link className="go" href={`/work/${previous.slug}`} rel="prev">Previous: {previous.title}</Link>}</p>
+      {next && <Link className="next" href={`/work/${next.slug}`} rel="next" {...groundProps(projectGround(next.slug))}><span>Next project</span><span className="next-name">{next.title}</span></Link>}</nav>
+  </div><Closing /></>;
 }

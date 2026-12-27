@@ -1,0 +1,21 @@
+.contact { --surface: color-mix(in srgb, #fff 58%, var(--ground)); }
+:root, [data-ground] { --surface: color-mix(in srgb, var(--ink) 7%, var(--ground)); --text: var(--ink); --muted: var(--soft); --accent: var(--ink); --focus: var(--ink); --control-border: color-mix(in srgb, var(--ink) 62%, var(--ground)); --select-highlight: color-mix(in srgb, var(--ink) 12%, var(--ground)); --shadow: 0 24px 60px rgb(0 0 0 / .22); }
+.contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 24px; padding: 0 var(--g) clamp(90px, 13vw, 200px); }
+.contact aside { grid-column: 1 / 6; display: grid; gap: 22px; align-content: start; }
+.contact aside h2 { margin: 0; font-size: clamp(30px, 3.6vw, 62px); line-height: 1; letter-spacing: -.042em; font-weight: 540; }
+.contact-form-area { grid-column: 6 / 13; }
+.contact-feedback { margin-bottom: 28px; min-height: 1.5em; } .contact-feedback:focus-visible { outline-offset: 8px; }
+.contact fieldset { margin: 0; padding: 0; border: 0; }
+.contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 24px; }
+.contact-field { display: grid; gap: 6px; align-content: start; } .contact-message { grid-column: 1 / -1; }
+.contact-field label { font-weight: 560; }
+.contact-field input, .contact-field textarea { width: 100%; padding: 8px 0 12px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; color: inherit; font: inherit; font-size: clamp(20px, 1.7vw, 27px); letter-spacing: -.02em; }
+.contact-field textarea { resize: vertical; min-height: 190px; line-height: 1.35; }
+.contact-field input:focus-visible, .contact-field textarea:focus-visible { outline: none; border-bottom-width: 3px; padding-bottom: 10.5px; }
+.contact-field [aria-invalid="true"] { border-color: #92000f; }
+.field-error { color: #92000f; font-weight: 600; }
+.contact .glide-select__trigger { min-height: 52px; padding: 8px 0 12px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; font-size: clamp(20px, 1.7vw, 27px); letter-spacing: -.02em; }
+.contact-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-privacy { margin: 34px 0 22px; }
+.security-check { margin-top: 28px; }
+@media (max-width: 820px) { .contact aside, .contact-form-area { grid-column: 1 / -1; } .contact-fields { grid-template-columns: 1fr; } }

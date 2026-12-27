@@ -1,20 +1,22 @@
-import { routeMetadata } from "@/lib/seo/routes";
-import { PageStructuredData } from "@/components/seo/structured-data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { content } from "@/lib/content";
 import { about } from "@/lib/content/about";
-import { HomeSection } from "@/components/sections/home-section";
-import { JourneyTimeline } from "@/components/profile/journey-timeline";
+import { groundProps, grounds } from "@/lib/grounds";
+import { routeMetadata } from "@/lib/seo/routes";
+import { PageStructuredData } from "@/components/seo/structured-data";
+import { PageTop } from "@/components/layout/page-top";
+import { Closing } from "@/components/layout/closing";
+import { Dot } from "@/components/type/words";
 
 export const metadata: Metadata = routeMetadata("/experience");
+const day = (date: string) => <time dateTime={date}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`))}</time>;
 
 export default function Experience() {
-  return <div className="profile-page"><PageStructuredData path="/experience" />
-    <header className="profile-hero shell"><p className="muted">Experience</p><h1>Learning, teaching and building.</h1><div className="profile-hero-bottom"><p className="lead-copy">An ongoing practice of developing software, sharing technical knowledge and contributing to products.</p><p className="muted profile-identity">Selvarajalingam<br />{content.profile.identity}</p></div><nav className="profile-index" aria-label="Experience sections"><a className="text-link" href="#practice-journey">Journey</a><a className="text-link" href="#contributions">Contributions</a><a className="text-link" href="#product-role">Product & technology</a><Link className="text-link" href="/about#skills">Skills</Link></nav></header>
-    <HomeSection id="practice-journey" label="My journey" heading="A connected practice."><JourneyTimeline entries={about.journey} /></HomeSection>
-    <HomeSection id="contributions" label="Experience in practice" heading="Teaching and software, side by side."><div className="contributions-list">{about.contributions.map((contribution) => <div key={contribution.title}><h3>{contribution.title}</h3><p className="muted">{contribution.body}</p></div>)}</div><Link className="text-link" href="/work">Explore my work</Link></HomeSection>
-    <HomeSection id="product-role" label="Product & technology" heading="Bringing a product perspective."><div className="role-list">{content.experience.map((record) => <div className="experience-role" key={record.slug}><p className="role-organisation">{record.organisation}</p><h3>{record.title}</h3><p className="muted">{record.summary}</p>{record.startDate && <p className="muted"><time dateTime={record.startDate}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${record.startDate}T00:00:00Z`))}</time>{record.endDate && <> to <time dateTime={record.endDate}>{new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${record.endDate}T00:00:00Z`))}</time></>}</p>}</div>)}</div><Link className="text-link" href="/ventures">Explore the ventures</Link></HomeSection>
-    <HomeSection id="experience-connect" label="Let's connect" heading="Bring learning and building to your next idea."><p className="lead-copy">{content.profile.name} · Technology Educator, Software Developer & Product Builder</p><Link className="button button-primary" href="/connect">Let&apos;s connect</Link></HomeSection>
-  </div>;
+  return <><div {...groundProps(grounds.steel)}><PageStructuredData path="/experience" />
+    <PageTop title="Learning, teaching and building."><p className="lead-copy">An ongoing practice of developing software, sharing technical knowledge and contributing to products.</p></PageTop>
+    <section className="sec" id="product-role"><Dot>Bringing a product perspective.</Dot>{content.experience.map((record) => <div className="role" key={record.slug}><div><h3>{record.title}</h3><p>{record.organisation}</p></div><div><p>{record.summary}</p>{record.startDate && <p>{day(record.startDate)}{record.endDate && <> to {day(record.endDate)}</>}</p>}<p><Link className="go" href="/ventures">Explore the ventures</Link></p></div></div>)}</section>
+    <section className="sec tight" id="practice-journey"><Dot>A connected practice.</Dot><ol className="rows" data-stop="rail">{about.journey.map((entry) => <li key={entry.slug}><h3>{entry.title}</h3><p>{entry.body}</p></li>)}</ol></section>
+    <section className="sec tight" id="contributions"><Dot>Teaching and software, side by side.</Dot><div className="role">{about.contributions.map((entry) => <div key={entry.title}><h3><strong>{entry.title}</strong></h3><p>{entry.body}</p></div>)}</div><p className="after"><Link className="go" href="/work">Explore my work</Link></p></section>
+  </div><Closing /></>;
 }

@@ -6,7 +6,7 @@
   },
   "featured": [
     { "slug": "research-hub", "context": "Research & facilities" },
-    { "slug": "alumni-portal", "context": "Community & connection" },
+    { "slug": "alumni-connect", "context": "Community & connection" },
     { "slug": "hearth", "context": "Everyday finances" },
     { "slug": "waterbuddy", "context": "Desktop companion" }
   ],

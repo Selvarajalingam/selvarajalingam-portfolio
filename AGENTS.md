@@ -22,11 +22,11 @@ Build a premium, distinctive portfolio for **Selvarajalingam**. Visual wordmark:
 
 ## Design
 - Follow `DESIGN_SYSTEM.md` and `CREATIVE_DIRECTION.md`.
-- Premium editorial minimalism, dark default and fully designed light theme.
-- Restrained violet/silver accents, expressive sans-serif typography, generous whitespace.
-- 3D sculpture on capable desktop only; CSS/SVG/static fallback on mobile or low-power devices.
-- Motion must be purposeful, skippable and reduced-motion aware. No forced scroll snapping or audio.
-- Do not overuse gradients, glow, glassmorphism, particles or cursor effects.
+- One idea: the full stop in `selva.` is a single 3D ball. Colour belongs to chapters (`src/lib/grounds.ts`), not to a light/dark theme.
+- One typeface, Mona Sans. Generous space, flat colour, no gradients, glow, glass or extra 3D.
+- The ball renders with a small WebGL shader. CSS full stops remain without WebGL or JavaScript.
+- Motion follows the scroll position and is switched off for reduced motion. No forced scroll snapping or audio.
+- Research Hub and Alumni Connect must never show, or link to, Rathinam-branded pages.
 
 ## Engineering
 - Next.js App Router, TypeScript strict mode, Tailwind CSS.

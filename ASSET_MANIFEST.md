@@ -5,7 +5,7 @@
 public/assets/
   brand/{wordmark,symbols,og}/
   portrait/
-  hero/{sculpture,fallback}/
+  projects/<slug>/
   projects/{research-hub,alumni-portal,hearth,waterbuddy,career-crafter,full-stack-todo,duo-chat,sentiment-analysis,phishing-detection,diwali-sales-analysis}/
   ventures/{cloudapex,bigintellects,canyonink,chennai-buyers}/
   lab/ experience/ resources/ resume/ icons/
@@ -26,13 +26,13 @@ Path; purpose/page; source/owner; status (`approved`, `temporary`, `needs replac
 ## Initial status
 - `selva.` wordmark: create original vector/typographic treatment.
 - Brand symbol: create.
-- Hero sculpture: original 3D plus SVG/CSS fallback.
+- The ball: original WebGL shader plus CSS fallback.
 - Portrait: missing; temporary fictional visual only if needed.
 - Project screenshots: missing/partial; request approved genuine images.
 - Architecture diagrams: create only from verified architecture.
 - Venture logos: user says existing logos are available; await files.
 - Resume: temporary “Sample Resume — Updating” only.
-- OG image: create black/violet branded composition.
+- OG image: generated from the homepage first screen with `npm run assets:og`.
 - Social icons: licensed icon set or inline SVG.
 
 Decorative visuals use empty alt text. Informative screenshots describe the actual screen. Diagrams need a text equivalent.
@@ -41,8 +41,6 @@ Decorative visuals use empty alt text. Informative screenshots describe the actu
 
 | Path | Purpose/source | Status | Dimensions/alt | Replacement/licensing |
 | --- | --- | --- | --- | --- |
-| `public/assets/hero/fallback/sculpture.svg` | Original decorative silver/violet loop, created in this repository | Temporary pending visual preview review | 560×560 viewBox; empty alt | Edit the SVG at the same path; keep it decorative and lightweight. No external asset or stock model. |
-| `src/components/hero/sculpture-scene.ts` | Original procedural curve geometry with local studio lighting | Temporary pending visual preview review | Responsive square canvas, capped DPR 1.5; aria-hidden | Update geometry/palette in the scene; preserve fallback and device gate. Uses MIT-licensed Three.js; see `docs/THREE_LICENSE.md`. |
 
 No portrait, genuine project screenshot, venture logo or resume PDF has been supplied or generated as a substitute. The 3D/vector form is abstract supporting artwork, not a product screenshot or identity portrait.
 
@@ -54,5 +52,12 @@ No authentic logo files are present. The four pages use plain text venture names
 
 | Path | Purpose/source | Status | Dimensions/description | Replacement |
 | --- | --- | --- | --- | --- |
-| `public/assets/brand/og/portfolio.png` | Original black/silver/violet typographic composition using verified profile copy and the repository's abstract sculpture SVG; rendered with Next ImageResponse | Ready for preview review; no production origin configured | Actual 1200×630 PNG, 121,418 bytes. Wordmark, full name, three-role identity and tagline. Decorative abstract artwork, not a portrait/product screenshot. | Edit `scripts/generate-og.tsx` / profile source and run `npm run assets:og`; inspect output and run SEO validation. No external stock or new portrait asset. |
-| `src/app/icon.svg` | Original compact s-and-dot site icon | Ready for preview review | 64×64 SVG, ink/paper/violet | Edit vector source; do not replace venture logos with this mark. |
+| `src/app/icon.svg` | Original s-and-ball site icon | Ready | 64×64 SVG | Edit the vector source |
+
+
+## December 2026 redesign
+| Asset | Origin | Status |
+|---|---|---|
+| `public/assets/projects/research-hub/devices.webp`, `public/assets/projects/alumni-connect/devices.webp` | Unbranded showcase images supplied by the owner on 27 December 2026; devices cut out of their backgrounds | Approved by the owner |
+| `public/assets/resume/sample.pdf` | Placeholder made from this repository's own content, marked as a sample on the page | Replace |
+| `src/fonts/mona-sans.woff2` | Mona Sans, SIL Open Font License 1.1 (`src/fonts/OFL-Mona-Sans.txt`) | Licensed |

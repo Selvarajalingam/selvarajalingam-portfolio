@@ -2,22 +2,29 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Home from "@/app/(site)/page";
 
-describe("homepage content boundary", () => {
-  it("renders the eleven agreed sections in order", () => {
+describe("homepage", () => {
+  it("tells the story in the four chapters of the tagline, then closes", () => {
     const { container } = render(<Home />);
+    expect(Array.from(container.querySelectorAll('[data-stop="open"]')).map((el) => el.id)).toEqual(["teach", "build", "create", "innovate"]);
     expect(Array.from(container.querySelectorAll("section[id]")).map((el) => el.id)).toEqual([
-      "hero", "introduction", "selected-work", "what-i-do", "journey", "impact", "skills", "cloud", "ventures", "lab", "connect",
+      "hero", "teach", "introduction", "journey", "learning", "build", "selected-work", "archive", "toolkit", "create", "ventures", "what-i-do", "innovate", "lab", "beyond-code", "connect",
     ]);
   });
-  it("uses the confirmed flagship order without fake screenshots", () => {
-    render(<Home />);
-    expect(screen.getAllByRole("article").map((el) => el.querySelector("h3")?.textContent)).toEqual(["Research Hub", "Alumni Portal", "Hearth", "WaterBuddy"]);
-    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  it("uses the confirmed flagship order and shows only the approved screens", () => {
+    const { container } = render(<Home />);
+    expect(screen.getAllByRole("article").map((el) => el.querySelector("h3")?.textContent)).toEqual(["Research Hub", "Alumni Connect", "Hearth", "WaterBuddy"]);
+    expect(container.querySelectorAll("img")).toHaveLength(2);
+    for (const image of container.querySelectorAll("img")) expect(image.getAttribute("alt")).toMatch(/^(Research Hub|Alumni Connect) shown on/);
   });
-  it("qualifies the AWS pursuit and leaves resources/experiments honest", () => {
-    render(<Home />);
-    expect(screen.getByText(/AWS Certified Developer – Associate/)).toHaveTextContent(/currently pursuing/i);
+  it("qualifies the AWS pursuit and keeps the Lab honest", () => {
+    const { container } = render(<Home />);
+    expect(screen.getByText("AWS Certified Developer – Associate").parentElement).toHaveTextContent(/currently pursuing/i);
     expect(screen.getByText(/No experiments to share/)).toBeInTheDocument();
-    expect(screen.queryByText(/200\+|50\+|100\+|founder|director|certified AWS developer/i)).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/200\+|50\+|100\+|founder|director|certified AWS developer/i);
+  });
+  it("gives every heading a readable full stop for assistive technology and a seat for the ball", () => {
+    const { container } = render(<Home />);
+    expect(screen.getByRole("heading", { name: "Curiosity, put into practice." })).toBeInTheDocument();
+    for (const heading of container.querySelectorAll('[data-stop="dot"]')) expect(heading.querySelectorAll(".seat")).toHaveLength(1);
   });
 });

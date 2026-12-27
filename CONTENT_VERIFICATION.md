@@ -88,3 +88,7 @@ Vercel Web Analytics is integrated with production/origin gates, known-path page
 The user deployed successfully, renamed the Vercel domain to `https://selvarajalingam.vercel.app`, confirmed it loads and requested SEO setup. This supersedes the earlier deferred-origin decision for the origin field only. The exact confirmed HTTPS origin is now configured in source. Canonical, social-image and truthful Person/WebSite/page structured-data URLs use it after deployment.
 
 `allowIndexing` stays false pending final content/release approval. Sitemap remains empty and HTTP/meta noindex plus crawler blocking remain active. `webAnalytics` is explicitly false to prevent setting the origin from activating production tracking; analytics is a separate future step. No content, credential, metric, image or project fact was added, and contact configuration is unchanged. The updated source has not been pushed/deployed by the agent.
+
+## December 2026 redesign
+
+The owner confirmed the project name Alumni Connect, supplied unbranded screens for Research Hub and Alumni Connect, and stated that Rathinam branding may not be shown. Links to both live deployments were removed for that reason. The owner asked for a dummy resume and dummy links for now: the resume is marked as a sample, and the LinkedIn and Instagram entries carry `placeholder: true` and are excluded from structured data. Features named only inside the supplied images (such as mentorship and internship applications) were not added to the project text; confirm them first.

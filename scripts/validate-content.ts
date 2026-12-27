@@ -17,7 +17,7 @@ const homepage = homepageSchema.parse(JSON.parse(readFileSync(resolve("src/conte
 const featuredSlugs = content.projects.filter((project) => project.featured).map((project) => project.slug);
 if (JSON.stringify(homepage.featured.map((project) => project.slug)) !== JSON.stringify(featuredSlugs)) throw new Error("Homepage must reference the canonical featured project order");
 aboutSchema.parse(JSON.parse(readFileSync(resolve("src/content/about.json"), "utf8")));
-if (!existsSync(resolve("public/assets/hero/fallback/sculpture.svg"))) throw new Error("Missing hero fallback artwork");
+if (!existsSync(resolve("src/fonts/mona-sans.woff2"))) throw new Error("Missing the Mona Sans font file");
 for (const record of [...content.projects, ...content.ventures, ...content.lab, ...content.resources]) {
   if ("image" in record && record.image && !existsSync(resolve("public", record.image.src.slice(1)))) {
     throw new Error(`Missing approved asset: ${record.image.src}`);

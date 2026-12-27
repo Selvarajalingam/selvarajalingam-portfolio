@@ -32,6 +32,8 @@ export function inspectArtifacts() {
     }
     for (const element of dom.window.document.querySelectorAll("script[src], img[src], source[src], link[href]")) {
       const url = new URL(element.getAttribute("src") ?? element.getAttribute("href")!, `${base}${path}`);
+      // next/image serves the file named in its `url` parameter, so check that file.
+      if (url.pathname === "/_next/image") { assetCount++; const source = resolve("public", `.${url.searchParams.get("url") ?? "/missing"}`); if (!source.startsWith(resolve("public")) || !existsSync(source)) issues.push(`${path}: missing image ${url.searchParams.get("url")}`); continue; }
       if (url.origin !== base || documents.has(url.pathname)) continue;
       const isChunk = url.pathname.startsWith("/_next/static/");
       const root = resolve(isChunk ? ".next/static" : "public");

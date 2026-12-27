@@ -6,7 +6,10 @@ import { loadProjectNarrative } from "@/lib/content/project-narratives";
 const testGraph = { approval: "approved", summary: "Test-only approved graph fixture", nodes: [{ id: "first", label: "First test node" }, { id: "second", label: "Second test node" }], edges: [{ from: "first", to: "second", label: "Test connection" }] };
 describe("project editorial boundaries", () => {
   it("does not publish unapproved architecture or invented screenshots", () => {
-    expect(content.projects.every((project) => !project.architecture && !project.gallery && !project.image)).toBe(true);
+    expect(content.projects.every((project) => !project.architecture && !project.image)).toBe(true);
+    // Only the two sets of screens supplied and approved by the owner, without university branding.
+    expect(content.projects.filter((project) => project.gallery).map((project) => project.slug)).toEqual(["research-hub", "alumni-connect"]);
+    expect(content.projects.filter((project) => project.gallery).every((project) => !project.demoUrl)).toBe(true);
     expect(architectureSchema.safeParse({ ...testGraph, approval: "pending" }).success).toBe(false);
   });
   it("accepts a structurally approved test graph and rejects invalid endpoints", () => {

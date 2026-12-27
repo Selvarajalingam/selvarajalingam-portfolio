@@ -9,7 +9,7 @@ Utilities: Resume, theme switcher, Let's Connect. Desktop fixed minimal nav; mob
 - `/about`
 - `/work`
 - `/work/research-hub`
-- `/work/alumni-portal`
+- `/work/alumni-connect`
 - `/work/hearth`
 - `/work/waterbuddy`
 - `/work/[slug]` for six secondary projects

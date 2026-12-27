@@ -73,7 +73,7 @@ export function ContactForm() {
     <div className="contact-feedback" ref={status} tabIndex={-1} role={result?.status === "error" || result?.status === "uncertain" ? "alert" : "status"} aria-live="polite">
       {pending ? <p>Sending your enquiry…</p> : result ? <p>{result.message}</p> : available === null ? <p className="muted">The form needs JavaScript to validate and submit. Please use the email link to get in touch.</p> : !available ? <p>The form is not accepting messages right now. Please use the email link.</p> : <p className="muted">All fields are required except phone.</p>}
     </div>
-    {accepted ? <button className="button button-secondary" type="button" onClick={() => { setResult(null); setChallenge(null); setSubject(""); startedAt.current = Date.now(); submissionId.current = ""; }}>Write another enquiry</button> : <form ref={formRef} onSubmit={submit} noValidate aria-label="Contact Selvarajalingam" aria-busy={pending} onChange={(event) => { const target = event.target; if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && contactFields.includes(target.name as ContactField)) submissionId.current = ""; }}>
+    {accepted ? <button className="btn" type="button" onClick={() => { setResult(null); setChallenge(null); setSubject(""); startedAt.current = Date.now(); submissionId.current = ""; }}>Write another enquiry</button> : <form ref={formRef} onSubmit={submit} noValidate aria-label="Contact Selvarajalingam" aria-busy={pending} onChange={(event) => { const target = event.target; if ((target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) && contactFields.includes(target.name as ContactField)) submissionId.current = ""; }}>
       <fieldset disabled={pending}><legend className="sr-only">Your enquiry</legend>
         <div className="contact-fields"><div className="contact-field"><label htmlFor="name">Name</label><input id="name" name="name" autoComplete="name" maxLength={100} required {...accessibility("name")} />{fieldError("name")}</div>
         <div className="contact-field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" autoComplete="email" maxLength={254} required {...accessibility("email")} />{fieldError("email")}</div>
@@ -83,7 +83,7 @@ export function ContactForm() {
         <div className="contact-honeypot" aria-hidden="true"><label htmlFor="website">Leave this field empty<input id="website" name="website" autoComplete="off" tabIndex={-1} /></label></div>
         {challenge && <SecurityCheck key={challenge.attempt} siteKey={challenge.siteKey} onToken={updateToken} />}
         <p className="contact-privacy">By submitting this form, you acknowledge our <Link href="/privacy">Privacy Policy</Link>.</p>
-        <button className="button button-primary" type="submit" disabled={pending || available !== true || Boolean(challenge && !token)}>{pending ? "Sending…" : "Send enquiry"}</button>
+        <button className="btn solid" type="submit" disabled={pending || available !== true || Boolean(challenge && !token)}>{pending ? "Sending…" : "Send enquiry"}</button>
       </fieldset>
     </form>}
   </div>;

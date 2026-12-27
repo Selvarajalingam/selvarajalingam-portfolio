@@ -23,16 +23,16 @@
     ] },
     { "slug": "frontend", "title": "Frontend Development", "verification": "verified", "items": [
       { "name": "HTML & CSS", "status": "Applied", "context": "Web fundamentals coursework" },
-      { "name": "React", "status": "Applied", "context": "Alumni Portal and Hearth" },
+      { "name": "React", "status": "Applied", "context": "Alumni Connect and Hearth" },
       { "name": "Next.js", "status": "Applied", "context": "Research Hub" },
-      { "name": "Tailwind CSS", "status": "Applied", "context": "Research Hub, Alumni Portal and Hearth" }
+      { "name": "Tailwind CSS", "status": "Applied", "context": "Research Hub, Alumni Connect and Hearth" }
     ] },
     { "slug": "backend", "title": "Backend Development", "verification": "verified", "items": [
-      { "name": "Spring Boot", "status": "Strengthening", "context": "Alumni Portal and Full-stack Todo; actively strengthening backend skills" },
+      { "name": "Spring Boot", "status": "Strengthening", "context": "Alumni Connect and Full-stack Todo; actively strengthening backend skills" },
       { "name": "Django", "status": "Applied", "context": "Career Crafter" }
     ] },
     { "slug": "databases", "title": "Databases & Storage", "verification": "verified", "items": [
-      { "name": "PostgreSQL", "status": "Applied", "context": "Research Hub, Alumni Portal and Hearth" },
+      { "name": "PostgreSQL", "status": "Applied", "context": "Research Hub, Alumni Connect and Hearth" },
       { "name": "Prisma", "status": "Applied", "context": "Research Hub" },
       { "name": "MinIO", "status": "Applied", "context": "S3-compatible storage in Research Hub" }
     ] },
@@ -44,7 +44,7 @@
     ] },
     { "slug": "cloud-devops", "title": "Cloud, DevOps & Infrastructure", "verification": "verified", "items": [
       { "name": "AWS", "status": "Learning", "context": "Developer Associate certification currently being pursued" },
-      { "name": "Docker", "status": "Applied", "context": "Alumni Portal project stack" },
+      { "name": "Docker", "status": "Applied", "context": "Alumni Connect project stack" },
       { "name": "Vercel", "status": "Applied", "context": "Hearth project stack" }
     ] },
     { "slug": "design-workflow", "title": "Design, Development Tools & Workflow", "verification": "verified", "items": [
@@ -58,7 +58,9 @@
     { "slug": "gencanyon", "title": "Product & Technology Lead | Business & Product Development Lead", "organisation": "Gencanyon Technologies (OPC) Pvt. Ltd.", "summary": "Contributions across product strategy, UI/UX, software development, branding, marketing, operations and product management.", "verification": "verified" }
   ],
   "social": [
-    { "label": "GitHub", "url": "https://github.com/Selvarajalingam" }
+    { "label": "GitHub", "url": "https://github.com/Selvarajalingam" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/", "placeholder": true },
+    { "label": "Instagram", "url": "https://www.instagram.com/", "placeholder": true }
   ],
-  "resume": null
+  "resume": { "src": "/assets/resume/sample.pdf", "label": "Sample Resume — Updating", "status": "sample" }
 }

@@ -20,7 +20,7 @@ public/assets/{brand,portrait,hero,projects,ventures,lab,resources,resume,icons}
 Adapt to current Next.js conventions while preserving separation of routes, components, content and utilities.
 
 ## Rendering
-Static generation for content pages where practical. Server components for content. Client components for filters, theme, lightbox, nav, motion and form interaction. Dynamically import 3D. Lazy-load galleries and below-fold media. Optimise images and reserve dimensions to prevent layout shift.
+Static generation for content pages where practical. Server components for content. Client components for filters, nav, the ball, motion and form interaction. Dynamically import 3D. Lazy-load galleries and below-fold media. Optimise images and reserve dimensions to prevent layout shift.
 
 ## Content models
 Structured JSON: projects, ventures, Lab, services, skills, experience, social links, resource index.

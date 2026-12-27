@@ -23,7 +23,5 @@
 .glide-select__tag { flex-shrink: 0; color: var(--muted); font-size: .8em; }
 .glide-select__check { flex-shrink: 0; color: var(--gs-accent); visibility: hidden; }
 .glide-select__check[data-on] { visibility: visible; }
-.theme-control .glide-select { width: 6.2rem; }
-.theme-control .glide-select__trigger { min-height: 44px; }
 @media (hover: hover) and (pointer: fine) { .glide-select__trigger:not(:disabled):hover { background: var(--gs-highlight); } }
 @media (prefers-reduced-motion: reduce) { .glide-select__menu, .glide-select__pill, .glide-select__chevron, .glide-select__trigger { transition: none !important; } .glide-select__menu, .glide-select__trigger:active { transform: none !important; } .glide-select[data-swap] .glide-select__label { animation: none; } }

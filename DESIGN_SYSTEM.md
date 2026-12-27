@@ -1,44 +1,39 @@
-# Design System
+# Design System: the full stop
 
-## Brand
-Professional name `Selvarajalingam`; wordmark `selva.`; tagline `teach. build. create. innovate.`; identity `Technology Educator · Software Developer · Product Builder`.
+`selva.` ends in a full stop, and so does every word of `teach. build. create. innovate.` That dot is one real object. It travels through the site, becomes the full stop of the headings, and changes material and page colour with each chapter.
 
-## Visual principles
-Premium editorial minimalism, cinematic restraint, readable hierarchy, original abstract forms, responsive content-first layouts, purposeful interactions.
+## Grounds and materials
+Defined once in `src/lib/grounds.ts`. A ground is a flat background, an ink, and the ball material that belongs to it.
 
-## Starting colours
-- Ink `#090909`
-- Paper `#F4F2EE`
-- Silver `#92929A`
-- Soft violet `#A78BFA`
+| Ground | Background | Ink | Ball | Used by |
+|---|---|---|---|---|
+| silver | `#cfd1d4` | `#080808` | Red lacquer with gold dust | Home, Contact, Privacy, footer |
+| board | `#14312a` | `#f1f4ef` | Chalk | teach, About |
+| steel | `#e8eaec` | `#080808` | Polished steel | build, Work, Experience |
+| lacquer | `#92000f` | `#ffffff` | Black lacquer | create, Ventures, Services |
+| night | `#000000` | `#ffffff` | Light | innovate, The Lab, 404 |
 
-Create semantic dark/light tokens for background, surfaces, text, borders, accent, focus, success, warning, error, overlay and shadows. Meet contrast requirements; never use colour alone for status.
+Each flagship project also keeps one colour (`projectGrounds`) on its homepage panel, its case study and the transition between them. There is no light/dark switch: colour belongs to the chapter. `tests/grounds.test.ts` holds every ink above 7:1.
 
-Interactive control boundaries use a separate `--control-border` token: dark `#76727d`, light `#817b89`. Keep decorative section dividers on `--border`. The control token must maintain at least 3:1 contrast against its adjacent surface in both themes. At widths up to 380px the header places the menu on a second row so enlarged text and prescribed text spacing keep every control visible.
+## Type
+Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using its weight and width axes. Display is set tight (-.045em to -.06em), sentence case, one colour. Skill weight carries meaning: bold is applied, regular is strengthening, light is learning, and the same is always said in words.
 
-## Typography
-Bold modern sans-serif display, readable modern sans-serif body, occasional editorial accent only when useful. Fluid `clamp()` sizing, comfortable line lengths, self-hosted licensed fonts or system fallback.
-
-## Layout
-Spacious editorial grid, asymmetric featured work selectively, consistent spacing, readable max-width, deliberate mobile composition.
-
-Reference refinement (22 November 2026): use generous framed, rounded covers for featured projects and compact rows for the secondary archive. Until authentic screenshots are supplied, covers are decorative typographic compositions using the actual project title and category; never simulate product interfaces. Keep factual summaries and explicit case-study links visible. Use the system sans stack for body and an Arial/Helvetica display treatment with fluid sizing. Reserve tight tracking for display text.
-
-Work filters share one validated query-string state across viewport sizes, reloads and browser history. Keep visible labels. All dropdowns use the shared React Bits Glide Select adaptation (`src/components/ui/glide-select.tsx`): theme, Work, Lab and contact subject. Menus use theme tokens, 44px minimum options, measured gliding highlights, scrollable viewport-aware positioning, visible focus, keyboard/typeahead/touch support and reduced-motion overrides. Keep actual form values and validation intact. Desktop navigation is an inset pill within the existing header; avoid a second floating dock over content. The footer has a static contact invitation and large wordmark.
-
-## Components
-SiteHeader, MobileNavigation, ThemeToggle, IntroSequence, Hero, SectionHeading, buttons/links, ProjectCard, ProjectFilter, TechnologyTag, CaseStudyHeader/Section, ArchitectureDiagram, Gallery/Lightbox, Timeline, MetricCard, SkillCategory, TechnologyCard, VentureCard, ServiceAccordion, LabCard, StatusBadge, ProgressSnapshot/Timeline, SocialLink, ResumePreview, ContactForm, Footer, ScrollProgress, BackToTop.
-
-All controls need keyboard focus, accessible names, visible states and touch-friendly targets.
+## Building blocks
+- `Word`: a page-wide word whose full stop is a seat for the ball.
+- `Dot`: a heading whose full stop is a seat. Pass the plain sentence; the component does the rest.
+- `Chapter`: a chapter opener. The ball floods the page, then the word rises.
+- `PageTop`: the large opening title of every inner page.
+- `rows` with `data-stop="rail"`: a ruled list the ball rolls down.
+- `ProjectPanel` / `ProjectArt`: project panels and their drawings. Every drawing is made of circles and leaves one for the ball. They are illustrations, never fake screens.
+- `Closing`: the closing invitation, back on silver.
 
 ## Motion
-Short fades/slides/mask reveals. Reduced motion removes non-essential animation. No scroll hijacking, forced snap, long delays or distracting perpetual motion.
+`src/components/ball/engine.ts` derives everything from the scroll position; the list of `data-stop` values is at the top of that file. Internal links flood the screen with the next page's colour (`ball-stage.tsx`). Over long stretches of reading the ball leaves with one heading and arrives with the next, so it never crosses text or form fields.
 
-## Cursor and 3D
-Optional branded cursor only in selected desktop visual areas; never globally replace native cursor. Disable on touch/reduced motion. 3D desktop sculpture must be lazy-loaded and have static CSS/SVG fallback. No drag/rotate required.
+Reduced motion: no floods, no smooth scrolling, nothing pinned. Every section paints its own colour. Without JavaScript or WebGL, flat CSS full stops remain and all content reads normally.
 
-## Galleries
-Keyboard/touch accessible lightbox, captions, alt text, focus management, close control. Hover must not be required to reveal content.
-
-## Themes
-Dark default; fully designed light mode; persist preference; avoid theme flash; respect system preference sensibly.
+## Rules
+- Mark up new sections with `groundProps(...)`; never hard-code a page colour.
+- One ball. No second 3D object, glow, gradient text or glass.
+- No all-caps labels, numbered markers or eyebrow labels.
+- New type sizes come from the existing `clamp()` steps.

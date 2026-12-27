@@ -1,6 +1,6 @@
 import { chooseSelect } from "../helpers/select";
 import { expect, test } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { violations } from "../helpers/axe";
 
 async function enableForm(page: import("@playwright/test").Page) {
   await page.route("**/api/contact", async (route) => {
@@ -22,8 +22,10 @@ test("service accordions work with keyboard and enquiry links", async ({ page })
   await expect(summaries).toHaveCount(3);
   for (let index = 0; index < 3; index++) {
     const summary = summaries.nth(index);
+    const details = summary.locator(".."); const open = await details.evaluate((element) => (element as HTMLDetailsElement).open);
     await summary.focus(); await page.keyboard.press("Enter");
-    await expect(summary.locator("..")).toHaveAttribute("open", "");
+    await expect(details).toHaveJSProperty("open", !open);
+    if (open) await page.keyboard.press("Enter");
   }
   await page.getByRole("link", { name: "Enquire about Education", exact: true }).click();
   await expect(page).toHaveURL("/connect");
@@ -113,7 +115,8 @@ test("pending submission prevents duplicates and server validation focuses a sta
   release!();
   await expect(page.getByLabel("Email", { exact: true })).toBeFocused();
   await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute("aria-describedby", "email-error");
-  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await violations(page)).toEqual([]);
 });
 
 test("a failed security script can be retried without losing the enquiry (mocked)", async ({ page }) => {
@@ -135,30 +138,13 @@ test("a failed security script can be retried without losing the enquiry (mocked
   await expect(page.getByLabel("Message", { exact: true })).toHaveValue("A test-only enquiry about technical training.");
 });
 
-for (const theme of ["dark", "light"]) {
-  test(`services, contact and privacy are accessible and responsive in ${theme}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/services"); await chooseSelect(page, "Color theme", theme);
-    const viewport = page.viewportSize()!;
-    for (const route of ["services", "connect", "privacy"]) {
-      await page.goto(`/${route}`);
-      if (route === "services") await page.locator("main details").evaluateAll((elements) => elements.forEach((element) => element.setAttribute("open", "")));
-      expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()).violations).toEqual([]);
-      for (const width of [320, 390, 768, 1024, 1440]) { await page.setViewportSize({ width, height: 900 }); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); }
-      await page.setViewportSize(viewport);
-      await page.screenshot({ path: test.info().outputPath(`${route}-${theme}.png`), fullPage: true });
-    }
-  });
-}
-
 test("services, email and privacy work without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage(); await page.goto("http://127.0.0.1:3100/services");
-  await page.locator("main summary").first().click();
   await expect(page.getByText("Website development", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Enquire about Development", exact: true }).click();
   await expect(page.getByText("The form needs JavaScript to validate and submit. Please use the email link to get in touch.")).toBeVisible();
-  await expect(page.locator('main a[href="mailto:selvarajalingam.dev@gmail.com"]')).toBeVisible();
+  await expect(page.locator('main a[href="mailto:selvarajalingam.dev@gmail.com"]').first()).toBeVisible();
   await page.locator('form a[href="/privacy"]').click();
   await expect(page.getByRole("heading", { name: "Privacy Policy", exact: true })).toBeVisible();
   await context.close();

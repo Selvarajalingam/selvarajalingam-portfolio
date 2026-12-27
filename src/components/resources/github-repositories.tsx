@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { Dot } from "@/components/type/words";
 import type { RepositoryLink, RepositoryMetadata } from "@/lib/github/model";
 
 function metadataFrom(value: unknown): RepositoryMetadata | null {
@@ -41,11 +42,10 @@ export function GitHubRepositories({ repositories, profileUrl }: { repositories:
   }, [repositories]);
 
   return <div className="github-repositories" ref={root}>
-    <div className="repository-heading"><h3>On GitHub</h3><a className="text-link" href={profileUrl} target="_blank" rel="noopener noreferrer">View GitHub profile<span className="sr-only"> (opens in a new tab)</span></a></div>
-    <p className="muted">A curated selection of public repositories. Additional metadata is a cached GitHub snapshot.</p>
-    <ul className="repository-grid">{repositories.map((repository) => {
+    <Dot>On GitHub.</Dot><p className="after">A curated selection of public repositories. Additional metadata is a cached GitHub snapshot. <a href={profileUrl} target="_blank" rel="noopener noreferrer">View GitHub profile<span className="sr-only"> (opens in a new tab)</span></a></p>
+    <ul className="rows" data-stop="rail">{repositories.map((repository) => {
       const snapshot = metadata[repository.name];
-      return <li className="repository-card" key={repository.name}><h4><a href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name}<span className="sr-only"> (opens in a new tab)</span></a></h4>{snapshot && <div className="repository-metadata">{snapshot.language && <p>Main language: {snapshot.language}</p>}<dl><div><dt>Stars</dt><dd>{snapshot.stars}</dd></div><div><dt>Forks</dt><dd>{snapshot.forks}</dd></div></dl><p className="muted repository-checked">GitHub snapshot checked <time dateTime={snapshot.checkedAt}>{new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(snapshot.checkedAt))}</time></p></div>}</li>;
+      return <li className="repository-card" key={repository.name}><h3><a href={repository.url} target="_blank" rel="noopener noreferrer">{repository.name.split("_").map((part, index) => <Fragment key={index}>{index > 0 && <>_<wbr /></>}{part}</Fragment>)}<span className="sr-only"> (opens in a new tab)</span></a></h3>{snapshot && <div className="repository-metadata">{snapshot.language && <p>Main language: {snapshot.language}</p>}<dl><div><dt>Stars</dt><dd>{snapshot.stars}</dd></div><div><dt>Forks</dt><dd>{snapshot.forks}</dd></div></dl><p className="muted repository-checked">GitHub snapshot checked <time dateTime={snapshot.checkedAt}>{new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(snapshot.checkedAt))}</time></p></div>}</li>;
     })}</ul>
     {loaded && Object.keys(metadata).length < repositories.length && <p className="muted repository-fallback" role="status">Some GitHub metadata is unavailable. Repository links remain available.</p>}
   </div>;

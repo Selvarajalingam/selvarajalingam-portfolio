@@ -4,6 +4,10 @@ const indexable = Boolean(publication.origin && publication.allowIndexing && pro
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75, 90] },
+  async redirects() {
+    return [{ source: "/work/alumni-portal", destination: "/work/alumni-connect", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
