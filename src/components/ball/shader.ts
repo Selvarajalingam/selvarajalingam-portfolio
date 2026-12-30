@@ -3,13 +3,13 @@ export const vertexShader = `attribute vec2 p;uniform vec4 V;void main(){gl_Posi
 /**
  * One analytic sphere drawn on a small quad. Materials: 0 red lacquer, 1 chalk, 2 steel, 3 black lacquer, 4 light.
  * C centre and R radius in device pixels, G page colour, W the word beside the ball (so it appears in the reflection).
- * FILM adds what only the intro needs: height above the floor, light levels, a light moving behind the ball, and finer gold dust.
+ * FILM adds what only the intro needs: height above the floor, light levels, a light moving behind the ball, finer gold dust, and the edge where the floor ends.
  */
 export const fragmentShader = `
 precision highp float;
 uniform vec2 C;uniform float R,Mx,Sh,Tx;uniform int A,B;uniform vec3 G,Ik;uniform mat3 Q;uniform vec2 L;uniform vec4 TR;uniform sampler2D W;
 #ifdef FILM
-uniform float Fl,Am,Lt,Rm,Ra,Gr;
+uniform float Fl,Am,Lt,Rm,Ra,Gr,Ed;
 #else
 #define Fl 0.
 #define Am 1.
@@ -17,6 +17,7 @@ uniform float Fl,Am,Lt,Rm,Ra,Gr;
 #define Rm 0.
 #define Ra 0.
 #define Gr 0.
+#define Ed 99.
 #endif
 float h1(vec3 p){p=fract(p*vec3(.1031,.103,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -37,7 +38,7 @@ vec3 surface(int m,vec3 n,vec3 q){
   float F=.045+.955*pow(1.-n.z,4.6),l=max(dot(n,normalize(vec3(-.45+L.x*.3,.8,.55))),0.);
   if(m==0||m==3){vec3 b=m==0?vec3(.66,.0,.035):vec3(.016,.012,.014);
     vec4 e=env(r,n,.015+.12*Gr,G);vec3 c=b*(.2+.95*l)+b*.14*smoothstep(-1.,.2,n.y);
-    if(m==0){float f=dust(q,11.,.8,.17);if(Gr>.001)f=max(f,Gr*max(.8*dust(q,46.,.72,.2),.6*dust(q,120.,.8,.26)));c=mix(c,vec3(1.,.74,.36)*(.3+1.*l),f*.85);}
+    if(m==0){float f=dust(q,11.,.8,.17)*(1.-Gr);if(Gr>.001)f=max(f,Gr*max(.8*dust(q,46.,.72,.2),.6*dust(q,120.,.8,.26)));c=mix(c,vec3(1.,.74,.36)*(.3+1.*l),f*.85);}
     c*=Am;return c*(1.-F)+e.rgb*F*(m==3?1.25:1.)+vec3(1.,.985,.97)*e.a*mix(.62,1.,F);}
   if(m==1){float a=ns(q*7.)*.5+ns(q*19.)*.3+ns(q*48.)*.2,p=smoothstep(.64,.7,ns(q*26.+9.));
     vec3 nn=normalize(n+.2*(vec3(ns(q*24.),ns(q*24.+31.),ns(q*24.+57.))-.5));float d=max(dot(nn,normalize(vec3(-.5,.8,.6))),0.);
@@ -52,7 +53,7 @@ vec4 ball(int m,vec2 u,float d,float aa){
     c=clamp(c,0.,1.);c+=(h1(vec3(gl_FragCoord.xy,1.))-.5)/160.;o=vec4(c*cov,cov);}
   if(Rm>.001){float a=pow(max(dot(normalize(u+1e-5),vec2(sin(Ra),cos(Ra))),0.),9.),g=Rm*a*exp(-max(d-1.,0.)*13.)*.42*(1.-cov);o.rgb+=vec3(1.,.72,.5)*g;o.a+=g*.4;}
   if(m==4){float g=exp(-max(d-1.,0.)*1.75)*.62*smoothstep(4.,2.2,d);o.rgb+=vec3(1.,.9,.74)*g*(1.-cov);o.a+=g*.55*(1.-cov);}
-  else if(Sh>.01){float s=1.+Fl*.55,y=(u.y+1.03+Fl)/s,x=u.x/s,a=.62*exp(-(x*x*1.5+y*y*150./(1.+Fl*2.)))+.3*exp(-((x-.5)*(x-.5)*.62+y*y*38.));a*=Sh*exp(-Fl*.95)*smoothstep(4.,2.6,d);o.a+=a*(1.-cov);}
+  else if(Sh>.01){float s=1.+Fl*.55,y=(u.y+1.03+Fl)/s,x=u.x/s,a=.62*exp(-(x*x*1.5+y*y*150./(1.+Fl*2.)))+.3*exp(-((x-.5)*(x-.5)*.62+y*y*38.));a*=Sh*exp(-Fl*.95)*smoothstep(4.,2.6,d)*(1.-smoothstep(Ed-.03,Ed+.03,u.x));o.a+=a*(1.-cov);}
   return o;}
 void main(){vec2 u=(gl_FragCoord.xy-C)/R;float d=length(u),aa=1./R;
   vec4 a=ball(A,u,d,aa);if(Mx>.001)a=mix(a,ball(B,u,d,aa),Mx);gl_FragColor=a;}

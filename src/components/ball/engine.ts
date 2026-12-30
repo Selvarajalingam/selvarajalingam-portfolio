@@ -1,5 +1,6 @@
 import type { Ground } from "@/lib/grounds";
-import { createRenderer } from "./renderer";
+import { guest, type Flood, type Visit } from "./guest";
+import { createRenderer, daylight, type FilmLight } from "./renderer";
 
 /**
  * Moves one ball through the page. Everything is derived from the scroll position, so the ball can be read
@@ -13,6 +14,7 @@ import { createRenderer } from "./renderer";
  *   data-stop="path"          the chalk line the ball draws
  *   data-stop="light"         the ball follows the pointer and lights the words
  *   data-stop="foot"          the closing wordmark
+ * A scene can also borrow the ball for as long as it is on screen (see guest.ts and the climb on the Experience page).
  */
 type Point = { x: number; y: number; r: number };
 type Stop = { mat: number; from: number; to: number; at: () => Point; rests?: boolean; word?: HTMLElement; seat?: HTMLElement; floats?: boolean };
@@ -31,6 +33,8 @@ const rgb = (hex: string): [number, number, number] => [1, 3, 5].map((at) => par
 const all = (selector: string, root: ParentNode = document) => [...root.querySelectorAll<HTMLElement>(selector)];
 const pageTop = (el: Element) => el.getBoundingClientRect().top + scrollY;
 const none = "circle(0px at 0px 0px)";
+/** The middle of the words themselves: an item's box can be much wider than its text. */
+function textCentre(el: Element) { const range = document.createRange(); range.selectNodeContents(el); const box = range.getBoundingClientRect(); return box.left + box.width / 2; }
 function bounce(t: number) {
   const n = 7.5625;
   if (t < 1 / 2.75) return n * t * t;
@@ -58,12 +62,12 @@ export class BallEngine {
   private pointer = { x: 0, y: 0, tx: 0, ty: 0, on: false };
   private intro: { kind: "drop" | "travel"; started: number; from: Point; mat: number } | null = null;
   private departing: { ground: Ground; from: Point; mat: number; started: number; done: (() => void) | null } | null = null;
-  private header: HTMLElement | null = null; private headerItems: HTMLElement[] = []; private chapters: HTMLAnchorElement[] = []; private lit: HTMLElement[] = [];
+  private header: HTMLElement | null = null; private fading: { el: HTMLElement; cut: number }[] = []; private blocks: { el: HTMLElement; ground: Ground }[] = []; private headerItems: HTMLElement[] = []; private chapters: HTMLAnchorElement[] = []; private lit: HTMLElement[] = [];
   private cleanup: (() => void)[] = [];
-  private seated: HTMLElement | null = null;
+  private seated: HTMLElement | null = null; private visiting = false;
 
   constructor(private el: StageElements, private still: boolean) {
-    this.renderer = createRenderer(el.canvas);
+    this.renderer = createRenderer(el.canvas, { film: true });
     const move = (event: PointerEvent) => {
       if (event.pointerType === "touch" || (!event.clientX && !event.clientY)) return;
       const p = this.pointer; p.tx = event.clientX; p.ty = event.clientY;
@@ -89,6 +93,7 @@ export class BallEngine {
   /** Flood the viewport with the next page's colour. Resolves when it is safe to swap the page. */
   depart(ground: Ground): Promise<void> {
     if (this.still) return Promise.resolve();
+    window.dispatchEvent(new Event("selva:depart"));
     const from = this.last && this.last.y > -this.last.r && this.last.y < this.height + this.last.r ? { ...this.last } : { x: this.width / 2, y: this.height * 1.15, r: Math.min(this.width, this.height) * .08 };
     return new Promise((done) => { this.departing = { ground, from, mat: this.current.mat, started: performance.now(), done }; });
   }
@@ -109,6 +114,8 @@ export class BallEngine {
     this.width = document.documentElement.clientWidth; this.height = innerHeight; const H = this.height; const W = this.width;
     this.stops = []; this.openers = []; this.rails = []; this.panels = []; this.path = null; this.key = "";
     this.header = document.querySelector(".site-header"); this.headerItems = this.header ? all("[data-tint]", this.header) : [];
+    this.fading.forEach(({ el }) => { el.style.maskImage = ""; }); this.fading = this.still ? [] : all(".hero-top, .hero .word, .open > div, .panel-text, .next > span, .climb-last, .climb-row > div").map((el) => ({ el, cut: 0 }));
+    this.blocks = all(this.still ? ".next" : ".next, .climb").map((el) => ({ el, ground: readGround(el) })); const scene = document.querySelector(".climb");
     this.chapters = all("[data-chapter]") as HTMLAnchorElement[]; this.lit = all(".lit");
     this.base = readGround(document.querySelector<HTMLElement>("main [data-ground]") ?? document.querySelector<HTMLElement>("[data-ground]"));
     if (this.hero && !this.hero.el.isConnected) this.hero = null;
@@ -119,7 +126,7 @@ export class BallEngine {
       const ground = readGround(el.closest<HTMLElement>("[data-ground]")); const mat = ground.mat;
       const top = pageTop(el); const seat = el.querySelector<HTMLElement>(".seat"); const kind = el.dataset.stop;
       const word = el.classList.contains("word") ? el : el.querySelector<HTMLElement>(".word") ?? undefined;
-      if (index === 0 && kind !== "light") {
+      if (index === 0 && kind !== "light" && !scene) {
         if (seat) push({ mat, from: -9e9, to: .1 * H, at: () => centre(seat), rests: Boolean(word), word, seat });
         return;
       }
@@ -232,6 +239,11 @@ export class BallEngine {
     for (const opener of this.openers) { if (y >= opener.end) ground = opener.ground; else { if (y > opener.start) { f = clamp((y - opener.start) / (opener.end - opener.start)); next = opener.ground; } break; } }
     const scrolling = f > 0;
     if (index === 0 && this.hero && y < .14 * H) { if (this.hero.k < 1) { f = this.hero.k; ground = this.hero.from; next = this.hero.to; } else ground = this.hero.to; }
+    /* a scene on the page has the ball */
+    const visit: Visit | null = this.still ? null : guest.current?.(now) ?? null; let film: FilmLight | undefined;
+    if (visit) { p = { x: visit.x, y: visit.y, r: visit.r }; from = visit.from; to = visit.to; blend = visit.mix; shadow = visit.shadow; film = visit.film; }
+    else if (this.visiting && !this.departing && !this.intro) { const r = Math.min(this.width, H) * .06; this.intro = { kind: "travel", started: now, from: { x: this.width * .5, y: -r * 1.5, r }, mat: 0 }; }
+    this.visiting = Boolean(visit);
     /* arriving and leaving */
     if (this.intro) {
       const q = clamp((now - this.intro.started - (this.intro.kind === "drop" ? 250 : 60)) / (this.intro.kind === "drop" ? 1250 : 850));
@@ -243,6 +255,7 @@ export class BallEngine {
     if (this.departing) {
       const leaving = this.departing; const q = clamp((now - leaving.started) / 620); const hold = this.hold(); const s = ease(q);
       p = { x: mix(leaving.from.x, hold.x, s), y: mix(leaving.from.y, hold.y, s), r: mix(leaving.from.r, hold.r, s) }; shadow = 0; from = leaving.mat; to = leaving.ground.mat; blend = s;
+      if (film) { const lit = film; film = Object.fromEntries((Object.keys(daylight) as (keyof FilmLight)[]).map((name) => [name, mix(lit[name], daylight[name], s)])) as FilmLight; }
       veil.style.background = leaving.ground.bg; veil.style.clipPath = `circle(${grow(q) * this.reach(p)}px at ${p.x}px ${p.y}px)`;
       if (q >= 1 && leaving.done) { leaving.done(); leaving.done = null; }
       if (q >= 1) this.roll(3, 0, p.r); // keep rolling while the next page loads
@@ -271,24 +284,27 @@ export class BallEngine {
     }
     if (this.path && !this.still) this.path.svg.style.clipPath = `inset(-40px 0 ${this.path.height - this.tip().y}px 0)`;
     for (const words of this.lit) { const box = words.getBoundingClientRect(); if (box.bottom > -H && box.top < 2 * H) { words.style.setProperty("--lx", `${p.x - box.left}px`); words.style.setProperty("--ly", `${p.y - box.top}px`); } }
-    this.paintHeader(cover, ground, next, f, reach, p, y);
+    const block = this.blocks.find(({ el }) => { const box = el.getBoundingClientRect(); return box.top < 38 && box.bottom > 38; });
+    this.paintHeader(cover ?? (block && { ground: readGround(block.el), flood: visit?.flood }), ground, next, f, reach, p, y);
     /* a heading shows its flat full stop whenever the ball is somewhere else */
     const close = (stop: Stop, at: Point) => stop.seat && Math.hypot(at.x - p.x, at.y - p.y) < Math.max(at.r, p.r) * 2.4 ? stop.seat : null;
-    const seat = close(b, end) ?? close(a, begin);
+    const seat = visit ? null : close(b, end) ?? close(a, begin);
     if (this.seated !== seat) { this.seated?.classList.remove("taken"); seat?.classList.add("taken"); this.seated = seat; }
     /* draw */
-    if (this.last) this.roll(p.x - this.last.x, p.y - this.last.y + (index > 0 ? (y - this.last.scroll) * .35 : 0), p.r);
+    if (this.last && !visit) this.roll(p.x - this.last.x, p.y - this.last.y + (index > 0 ? (y - this.last.scroll) * .35 : 0), p.r);
     this.last = { ...p, scroll: y };
     if (!this.renderer) return;
-    const under = this.departing ? this.departing.ground : cover ? cover.ground : f > .5 ? next : ground;
+    const under = this.departing ? this.departing.ground : visit ? visit.ground : cover ? cover.ground : f > .5 ? next : ground;
     const light: [number, number] = pointer.on ? [pointer.x / this.width - .5, pointer.y / H - .5] : [0, 0];
-    const key = [p.x, p.y, p.r, from, to, blend, shadow, ...light, this.spin[0]!, this.spin[4]!].map((value) => value.toFixed(3)).join() + under.bg;
+    const spin = visit?.spin ?? this.spin; const clip = visit && visit.clip > 0 && !this.departing ? `inset(0 0 ${visit.clip}px 0)` : "";
+    if (this.el.canvas.style.clipPath !== clip) this.el.canvas.style.clipPath = clip;
+    const key = [p.x, p.y, p.r, from, to, blend, shadow, ...light, spin[0]!, spin[4]!, ...(film ? Object.values(film) : [])].map((value) => value.toFixed(3)).join() + under.bg;
     if (key === this.key) return; this.key = key;
     const host = e < .5 ? a : b; const strength = e < 1 ? (e < .5 ? 1 - e * 2 : e * 2 - 1) : 1;
-    this.renderer.draw({ ...p, from, to, mix: blend, shadow, light, ground: rgb(under.bg), ink: rgb(under.ink), spin: this.spin, word: host.word && !this.departing ? { el: host.word, strength } : null });
+    this.renderer.draw({ ...p, from, to, mix: blend, shadow, light, ground: rgb(under.bg), ink: rgb(under.ink), spin, film, word: host.word && !visit && !this.departing ? { el: host.word, strength } : null });
   }
 
-  private paintHeader(cover: Panel | undefined, ground: Ground, next: Ground, f: number, reach: number, p: Point, y: number) {
+  private paintHeader(cover: { ground: Ground; flood?: Flood | null } | undefined, ground: Ground, next: Ground, f: number, reach: number, p: Point, y: number) {
     const header = this.header; if (!header) return; const H = this.height;
     if (this.still) { // sections keep their own colours, so read the one under the header
       const under = [...document.elementsFromPoint(this.width / 2, 40)].find((el) => el instanceof HTMLElement && el.closest("[data-ground]") && !el.closest(".site-header")) as HTMLElement | undefined;
@@ -297,11 +313,17 @@ export class BallEngine {
     } else {
       for (const item of this.headerItems) {
         let ink = cover ? cover.ground.ink : ground.ink;
-        if (!cover && f > 0) { const box = item.getBoundingClientRect(); if (Math.hypot(box.left + box.width / 2 - p.x, 38 - p.y) < reach) ink = next.ink; }
+        if (cover?.flood && Math.hypot(textCentre(item) - cover.flood.x, 38 - cover.flood.y) < cover.flood.reach) ink = cover.flood.ink;
+        if (!cover && f > 0 && Math.hypot(textCentre(item) - p.x, 38 - p.y) < reach) ink = next.ink;
         if (item.style.color !== ink) item.style.color = ink;
       }
       const opening = this.openers.some((opener) => y > opener.start - .1 * H && y < opener.end + .45 * H);
-      header.style.setProperty("--veil", ground.bg); header.style.setProperty("--veil-on", f > 0 || opening || cover || y < .3 * H ? "0" : "1");
+      header.style.setProperty("--veil", ground.bg); header.style.setProperty("--veil-on", f > 0 || opening || cover || y < (this.hero ? .3 * H : 8) ? "0" : "1");
+      // Where the header has no backing of its own, whatever scrolls up to it fades out just below it.
+      for (const item of this.fading) {
+        const box = item.el.getBoundingClientRect(); const cut = box.top < -1 || (box.top > 1 && box.top < 92 && y > 1) ? Math.round(58 - box.top) : 0; const now = box.bottom > 0 ? cut : 0;
+        if (item.cut !== now) { item.cut = now; item.el.style.maskImage = now ? `linear-gradient(transparent ${now}px, #000 ${now + 34}px)` : ""; }
+      }
     }
     header.classList.toggle("at-top", y < .5 * H);
     if (this.chapters.length) {

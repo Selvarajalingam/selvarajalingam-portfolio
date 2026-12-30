@@ -82,7 +82,7 @@ export function playFilm(root: HTMLElement, on: { land: () => void; rest: () => 
     renderer!.draw({ x: p.x, y: p.y, r: p.r, from: looks[Math.max(0, n - 1)]!.mat, to: look.mat, mix: n ? ramp(since, 0, .07) : 0, shadow: dark ? 0 : 1,
       light: [dark ? mix(-5.5, 0, easeOut(ramp(t, 1.05, 2.2))) : 0, 0], ground: rgb(look.bg), ink: rgb(look.ink), spin: [d, e, 0, -e * c, d * c, s, e * s, -d * s, c],
       word: hosts[n] ? { el: hosts[n]!, strength: clamp(1 - p.gap * 1.6) * ramp(since, .1, .4) } : null,
-      film: { gap: clamp(p.gap, 0, 6), ambient: dark ? key * .9 : 1, key, rim: dark ? ease(ramp(t, .15, .6)) * (1 - .75 * ramp(t, 1.9, 2.4)) : 0, rimAngle: mix(-.95, .5, ease(ramp(t, .15, 2.1))), macro: dark ? 1 - ramp(t, 1.9, 2.4) : 0 } });
+      film: { edge: 99, gap: clamp(p.gap, 0, 6), ambient: dark ? key * .9 : 1, key, rim: dark ? ease(ramp(t, .15, .6)) * (1 - .75 * ramp(t, 1.9, 2.4)) : 0, rimAngle: mix(-.95, .5, ease(ramp(t, .15, 2.1))), macro: dark ? 1 - ramp(t, 1.9, 2.4) : 0 } });
   }
 
   let t = 0; let last = 0; let raf = 0; let landed = false; let rested = false; let done = false; let frames = 0; let slow = 0;

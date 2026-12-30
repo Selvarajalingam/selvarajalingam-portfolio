@@ -20,7 +20,7 @@ export default function About() {
     <PageTop title={about.headline}><p className="lead-copy">{about.introduction}</p><p>{content.profile.identity.replaceAll(" · ", ", ")}</p></PageTop>
     <section className="sec grid12" id="story"><Dot>Learning by doing. Sharing by teaching.</Dot><div className="side prose">{about.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></section>
     <section className="sec tight" id="learning"><Dot>Always a student of technology.</Dot>
-      <dl className="facts"><div><dt>{about.education.field}</dt><dd>{about.education.institution}</dd></div><div><dt>{about.cloudLearning.title}</dt><dd>{about.cloudLearning.status}</dd><dd>{about.cloudLearning.body}</dd></div><div><dt>{about.coursework.subject}</dt><dd>{about.coursework.platform}, {about.coursework.status.toLowerCase()}</dd></div></dl>
+      <dl className="facts">{about.education.map((entry) => <div key={entry.field}><dt>{entry.field}</dt><dd>{entry.institution}</dd><dd>{entry.period}</dd></div>)}<div><dt>{about.cloudLearning.title}</dt><dd>{about.cloudLearning.status}</dd><dd>{about.cloudLearning.body}</dd></div><div><dt>{about.coursework.subject}</dt><dd>{about.coursework.platform}, {about.coursework.status.toLowerCase()}</dd></div></dl>
       {content.resources.length > 0 && <CloudResources resources={content.resources} emptyState={homepage.cloud.emptyState} />}
       <p className="say">{homepage.introduction.philosophy}</p></section>
     <section className="sec tight" id="skills"><Dot>A toolkit with room to grow.</Dot><SkillContexts categories={content.skills} /></section>

@@ -4,8 +4,10 @@ export type BallDraw = {
   x: number; y: number; r: number; from: number; to: number; mix: number; shadow: number;
   light: [number, number]; ground: [number, number, number]; ink: [number, number, number]; spin: readonly number[];
   word: { el: HTMLElement; strength: number } | null;
-  film?: { gap: number; ambient: number; key: number; rim: number; rimAngle: number; macro: number };
+  film?: FilmLight;
 };
+export type FilmLight = { gap: number; ambient: number; key: number; rim: number; rimAngle: number; macro: number; edge: number };
+export const daylight: FilmLight = { gap: 0, ambient: 1, key: 1, rim: 0, rimAngle: 0, macro: 0, edge: 99 };
 
 /** Minimal WebGL1 renderer. Returns null when WebGL is unavailable, and the CSS full stops stay in place. */
 export function createRenderer(canvas: HTMLCanvasElement, { film = false, maxRatio = 2 } = {}) {
@@ -23,7 +25,7 @@ export function createRenderer(canvas: HTMLCanvasElement, { film = false, maxRat
   const corner = gl.getAttribLocation(program, "p");
   gl.enableVertexAttribArray(corner);
   gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
-  const names = ["V", "C", "R", "Mx", "Sh", "Tx", "A", "B", "G", "Ik", "Q", "L", "TR", "Fl", "Am", "Lt", "Rm", "Ra", "Gr"] as const;
+  const names = ["V", "C", "R", "Mx", "Sh", "Tx", "A", "B", "G", "Ik", "Q", "L", "TR", "Fl", "Am", "Lt", "Rm", "Ra", "Gr", "Ed"] as const;
   const u = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<typeof names[number], WebGLUniformLocation | null>;
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -50,7 +52,7 @@ export function createRenderer(canvas: HTMLCanvasElement, { film = false, maxRat
 
   return {
     draw(ball: BallDraw) {
-      const ratio = Math.min(devicePixelRatio || 1, maxRatio); const width = canvas.clientWidth; const height = canvas.clientHeight;
+      const ratio = Math.min(devicePixelRatio || 1, ball.film?.macro ? Math.min(maxRatio, 1.5) : maxRatio); const width = canvas.clientWidth; const height = canvas.clientHeight;
       if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) { canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio); }
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       if (ball.y < -ball.r * 4 || ball.y > height + ball.r * 4) return;
@@ -64,7 +66,7 @@ export function createRenderer(canvas: HTMLCanvasElement, { film = false, maxRat
       gl.uniform4f(u.V, ball.x / width * 2 - 1, 1 - ball.y / height * 2, ball.r * 8 / width, ball.r * 8 / height);
       gl.uniform2f(u.C, ball.x * ratio, (height - ball.y) * ratio); gl.uniform1f(u.R, ball.r * ratio);
       gl.uniform1f(u.Mx, ball.mix); gl.uniform1f(u.Sh, ball.shadow); gl.uniform1f(u.Tx, reflect);
-      if (ball.film) { gl.uniform1f(u.Fl, ball.film.gap); gl.uniform1f(u.Am, ball.film.ambient); gl.uniform1f(u.Lt, ball.film.key); gl.uniform1f(u.Rm, ball.film.rim); gl.uniform1f(u.Ra, ball.film.rimAngle); gl.uniform1f(u.Gr, ball.film.macro); }
+      if (film) { const f = ball.film ?? daylight; gl.uniform1f(u.Fl, f.gap); gl.uniform1f(u.Am, f.ambient); gl.uniform1f(u.Lt, f.key); gl.uniform1f(u.Rm, f.rim); gl.uniform1f(u.Ra, f.rimAngle); gl.uniform1f(u.Gr, f.macro); gl.uniform1f(u.Ed, f.edge); }
       gl.uniform1i(u.A, ball.from); gl.uniform1i(u.B, ball.to);
       gl.uniform3fv(u.G, ball.ground); gl.uniform3fv(u.Ik, ball.ink); gl.uniform2fv(u.L, ball.light); gl.uniformMatrix3fv(u.Q, false, ball.spin as number[]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

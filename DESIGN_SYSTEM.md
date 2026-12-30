@@ -30,6 +30,26 @@ Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using i
 ## Motion
 `src/components/ball/engine.ts` derives everything from the scroll position; the list of `data-stop` values is at the top of that file. Internal links flood the screen with the next page's colour (`ball-stage.tsx`). Over long stretches of reading the ball leaves with one heading and arrives with the next, so it never crosses text or form fields.
 
+### Chalk drawings
+
+In the teach chapter the board is drawn on while the page scrolls: a Python file, a cup of java and C, a class, a chalk sketch that becomes the finished Research Hub screens, ticks and open circles for finished and current study, and a strip of yellow paper that rolls out behind two phrases, the only colour on the board.
+
+- `ChalkDrawing` renders the strokes in `src/components/home/drawings.json`; `ChalkInk` draws everything marked `data-ink`. Without motion or JavaScript everything is simply there.
+- Drawings are decoration and hidden from assistive technology. The words beside them must say the same.
+- They sit in the space the ball's chalk line leaves free. After moving a step in `.path`, run `tests/e2e/chalk.spec.ts`, which checks that the line crosses nothing.
+- Do not redraw third-party logos.
+
+### The climb
+
+The Experience page opens on the journey as a staircase from 2020 to 2026, climbed by the page's ball as the visitor scrolls, ending on the planet the intro film opens on.
+
+- At the edge of the last step the ball balances, tips over the corner and falls. The planet starts at the moment it reaches the middle of the screen (`fallAt` in `score.ts`).
+- The words and dates are the `timeline` in `src/content/about.json`. The steps, colours and pace are in `src/components/experience/score.ts`; the drawing is `climb-scene.ts`.
+- Only milestones carry a year. The blank steps between them stand for the years in between, one each, and the ball skips up them.
+- For another year without a milestone, add a blank step to `score.ts`. For a new milestone, also add its entry to `timeline` and its slug to `src/lib/content/about.ts`.
+- The scene borrows the shared ball through `src/components/ball/guest.ts`, so there is still only one ball and one canvas.
+- The picture is hidden from assistive technology. The list after it carries the content, and is what everyone sees with reduced motion or without WebGL or JavaScript.
+
 ### Intro film
 
 `src/components/intro/film.ts` plays a 7.7-second opening on the homepage, once per browser tab. The ball is revealed in the dark, bounces through the four chapter colours and lands as the full stop of the live `selva.` below it. The timings are the constants at the top of the file.
@@ -37,6 +57,8 @@ Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using i
 - `src/lib/intro.ts` decides before first paint whether it plays. It never plays on other pages, on deep links or with reduced motion. Open `/?intro` to replay it.
 - There is no skip button. Escape jumps to the landing. A slow device jumps there by itself, and if the film cannot start within five seconds the site opens without it.
 - Its code loads only when it is about to play. The ball uses the site's shader, compiled with `FILM` for the extra lighting.
+
+The header has no bar. On flat colour it gets a soft backing in the page colour; on the first screen, chapter words, project panels and the next-project block, text fades out just below it instead (`fading` in `engine.ts`). Add new full-bleed blocks to that list so text never runs through the header.
 
 Reduced motion: no floods, no smooth scrolling, nothing pinned. Every section paints its own colour. Without JavaScript or WebGL, flat CSS full stops remain and all content reads normally.
 

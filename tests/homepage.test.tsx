@@ -13,8 +13,10 @@ describe("homepage", () => {
   it("uses the confirmed flagship order and shows only the approved screens", () => {
     const { container } = render(<Home />);
     expect(screen.getAllByRole("article").map((el) => el.querySelector("h3")?.textContent)).toEqual(["Research Hub", "Alumni Connect", "Hearth", "WaterBuddy"]);
-    expect(container.querySelectorAll("img")).toHaveLength(2);
-    for (const image of container.querySelectorAll("img")) expect(image.getAttribute("alt")).toMatch(/^(Research Hub|Alumni Connect) shown on/);
+    // One on the board in the teach chapter, sketched in chalk first, then one for each project.
+    expect([...container.querySelectorAll("img")].map((image) => image.getAttribute("alt")?.split(" on ")[0])).toEqual(["Research Hub", "Research Hub shown", "Alumni Connect shown"]);
+    expect(container.querySelectorAll(".path li")).toHaveLength(3);
+    for (const drawing of container.querySelectorAll(".drawing")) expect(drawing).toHaveAttribute("aria-hidden", "true");
   });
   it("qualifies the AWS pursuit and keeps the Lab honest", () => {
     const { container } = render(<Home />);

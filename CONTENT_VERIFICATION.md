@@ -5,7 +5,8 @@ This is an internal release gate. Mark an item verified only with source evidenc
 | Item | Current status | Required action |
 |---|---|---|
 | Full name/wordmark | Confirmed | Use Selvarajalingam / `selva.` |
-| Degree wording | Supplied | Verify exact formal qualification |
+| Degree wording | Supplied by the owner on 28 December 2026: B.Tech Artificial Intelligence and Data Science, Rathinam Technical Campus, 2020 to 2024; M.E Computer Science and Engineering (AIML), RVS College of Engineering and Technology, 2026 to present | Published as supplied |
+| Technical Trainer | Supplied by the owner on 28 December 2026: Rathinam Global University, 2024 to 2026, role ended | Published as supplied. Show years only, no months |
 | AWS Developer Associate | In progress | Never list as earned |
 | Employment title/start date | Supplied | Verify current wording |
 | Placement story | Supplied | Neutral wording; dates only if confirmed |
@@ -92,3 +93,5 @@ The user deployed successfully, renamed the Vercel domain to `https://selvarajal
 ## December 2026 redesign
 
 The owner confirmed the project name Alumni Connect, supplied unbranded screens for Research Hub and Alumni Connect, and stated that Rathinam branding may not be shown. Links to both live deployments were removed for that reason. The owner asked for a dummy resume and dummy links for now: the resume is marked as a sample, and the LinkedIn and Instagram entries carry `placeholder: true` and are excluded from structured data. Features named only inside the supplied images (such as mentorship and internship applications) were not added to the project text; confirm them first.
+
+Journey editorial boundary (28 December 2026): the Experience page, About and the homepage now publish the owner-supplied degrees, institutions and years above. This replaces the earlier rule against a degree title and graduation date. Months are not published, at the owner's request.

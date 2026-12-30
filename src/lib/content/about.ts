@@ -5,7 +5,9 @@ const text = z.string().trim().min(1);
 const paragraph = z.strictObject({ title: text, body: text });
 export const aboutSchema = z.strictObject({
   headline: text, introduction: text, story: z.array(text).min(1),
-  education: z.strictObject({ institution: text, field: text }),
+  education: z.array(z.strictObject({ field: text, institution: text, period: text })).min(1),
+  // The four milestones of the climb on the Experience page. Its steps and colours are in components/experience.
+  timeline: z.array(z.strictObject({ slug: z.enum(["btech", "graduate", "trainer", "me"]), year: z.string().regex(/^20\d\d$/), period: text, title: text, organisation: text, note: text.optional(), short: text })).length(4),
   coursework: z.strictObject({ subject: text, platform: text, status: z.literal("Course completed") }),
   cloudLearning: z.strictObject({ title: z.literal("AWS Certified Developer – Associate"), status: z.literal("Currently pursuing"), body: text }),
   journey: z.array(paragraph.extend({ slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/) })).min(1).superRefine((items, ctx) => {
@@ -14,4 +16,5 @@ export const aboutSchema = z.strictObject({
   contributions: z.array(paragraph).min(1), interests: z.array(paragraph).min(1),
 });
 
+export type Milestone = z.infer<typeof aboutSchema>["timeline"][number];
 export const about = aboutSchema.parse(data);

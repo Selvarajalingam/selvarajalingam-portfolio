@@ -6,7 +6,16 @@
     "Teaching and building now sit alongside each other in my work. I share technical knowledge through training, mentoring and project guidance, while continuing to develop applications independently.",
     "Product thinking connects these interests: understanding a problem, considering the people using the software, and bringing design and development together."
   ],
-  "education": { "institution": "Rathinam Technical Campus", "field": "Engineering studies in Artificial Intelligence and Data Science" },
+  "education": [
+    { "field": "M.E Computer Science and Engineering (AIML)", "institution": "RVS College of Engineering and Technology", "period": "2026 to present" },
+    { "field": "B.Tech Artificial Intelligence and Data Science", "institution": "Rathinam Technical Campus", "period": "2020 to 2024" }
+  ],
+  "timeline": [
+    { "slug": "btech", "year": "2020", "period": "2020 to 2024", "title": "B.Tech Artificial Intelligence and Data Science", "organisation": "Rathinam Technical Campus", "short": "B.Tech" },
+    { "slug": "graduate", "year": "2024", "period": "2024", "title": "Finished college", "organisation": "Rathinam Technical Campus", "note": "Four years later, B.Tech complete.", "short": "Graduate" },
+    { "slug": "trainer", "year": "2024", "period": "2024 to 2026", "title": "Technical Trainer", "organisation": "Rathinam Global University", "note": "From the student’s seat to the front of the class.", "short": "Trainer" },
+    { "slug": "me", "year": "2026", "period": "2026 to present", "title": "M.E Computer Science and Engineering (AIML)", "organisation": "RVS College of Engineering and Technology", "short": "M.E" }
+  ],
   "coursework": { "subject": "HTML, CSS & JavaScript", "platform": "Udemy", "status": "Course completed" },
   "cloudLearning": { "title": "AWS Certified Developer – Associate", "status": "Currently pursuing", "body": "Continuing to develop my cloud knowledge while working towards the certification." },
   "journey": [

@@ -1,0 +1,41 @@
+/* The climb on the Experience page. Until its script runs, this shows the first frame, so nothing jumps. */
+.climb { position: relative; background: #cfd1d4; color: #080808; }
+.climb-track { position: relative; height: calc(var(--screens) * 100svh); }
+.climb-stage { position: sticky; top: 0; height: 100svh; overflow: clip; background: radial-gradient(90% 80% at 32% 8%, rgb(255 255 255 / .62), transparent 70%), #cfd1d4; --lip: 3.2svh; }
+.climb-say { position: absolute; left: var(--g); right: var(--g); top: clamp(96px, 14svh, 170px); max-width: 15em; font-size: clamp(30px, 3.9vw, 66px); line-height: 1.03; letter-spacing: -.04em; font-weight: 540; text-wrap: balance; }
+.climb-world, .climb-night, .climb-last { position: absolute; inset: 0; }
+/* Years fade out just below the site header instead of running through it. */
+.climb-world { mask-image: linear-gradient(transparent 58px, #000 92px); }
+.climb-year, .climb-step { position: absolute; left: 0; top: 0; visibility: hidden; }
+.climb-year { font-weight: 600; letter-spacing: -.055em; line-height: 1; white-space: nowrap; user-select: none; }
+.climb-step { color: #fff; }
+.climb-step::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--lip); background: var(--lip-colour); }
+.climb-text { position: absolute; left: 0; top: 0; width: max-content; padding-top: calc(var(--lip) + clamp(22px, 5svh, 52px)); }
+.climb-text p { font-size: clamp(28px, 3.7vw, 62px); line-height: 1.03; letter-spacing: -.04em; font-weight: 540; text-wrap: balance; }
+.climb-text small { display: block; margin-top: clamp(12px, 2svh, 22px); max-width: 44em; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.45; text-wrap: balance; }
+/* The opening word stands in front of the first step, so the tail of its y shows. */
+.climb-year:first-child { z-index: 1; } .climb-step { z-index: 0; } .climb-year:first-child ~ .climb-year { z-index: 0; }
+.climb:not(.on) .climb-year:first-child, .climb:not(.on) .climb-year + .climb-step { visibility: visible; }
+.climb:not(.on) .climb-year:first-child { --fs: min((100vw - 2 * var(--g) - .36 * min(60svh, 100vw)) / var(--word), 50svh); left: var(--g); top: calc(80svh - .862 * var(--fs)); font-size: var(--fs); }
+.climb:not(.on) .climb-year + .climb-step { top: calc(80svh - var(--lip) / 2); width: 100%; height: 30svh; }
+.climb-night { visibility: hidden; background: #000; }
+.climb-last { color: #fff; font-weight: 600; letter-spacing: -.06em; line-height: .8; white-space: nowrap; }
+.climb-last span { position: absolute; } .climb-last b { display: inline-block; font-weight: inherit; visibility: hidden; }
+/* A layer of its own, because the planet is drawn on the page's canvas above everything in the stage. */
+.climb-row { position: sticky; top: 0; z-index: 8; height: 100svh; margin-top: -100svh; pointer-events: none; }
+.climb-row > div { position: absolute; inset: auto 14vw clamp(30px, 7svh, 76px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px clamp(16px, 3vw, 48px); color: #fff; visibility: hidden; }
+.climb-row p { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.15; letter-spacing: -.025em; font-weight: 560; }
+.climb-row span { display: block; opacity: .78; }
+.climb-row small { display: block; margin-top: .5em; font-size: clamp(14px, 1.05vw, 17px); line-height: 1.35; letter-spacing: -.005em; font-weight: 400; opacity: .86; }
+
+/* The same journey as a list. */
+.climb-list { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.climb-list h1 { font-size: clamp(64px, 14vw, 250px); line-height: .9; letter-spacing: -.06em; font-weight: 600; }
+.climb-list > p { margin: .8em 0 clamp(48px, 8vw, 110px); max-width: 24ch; font-size: clamp(26px, 3vw, 48px); line-height: 1.08; letter-spacing: -.035em; }
+.climb-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px 32px; padding: 30px 0; border-top: 1px solid; }
+.climb-list li > p, .climb-list h2 { font-size: clamp(24px, 2.8vw, 46px); line-height: 1.05; letter-spacing: -.035em; font-weight: 540; }
+.climb-list h2 { margin-bottom: 12px; }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .climb-track { display: none; } .climb-list { position: static; width: auto; height: auto; clip-path: none; padding: clamp(130px, 21vh, 240px) var(--g) clamp(56px, 8vw, 110px); } }
+html.flow:not(.ball-on) .climb-track { display: none; }
+html.flow:not(.ball-on) .climb-list { position: static; width: auto; height: auto; clip-path: none; padding: clamp(130px, 21vh, 240px) var(--g) clamp(56px, 8vw, 110px); }
+@media (max-width: 820px) { .climb-row > div { inset-inline: var(--g); grid-template-columns: 1fr 1fr; } .climb-list li { grid-template-columns: 1fr; } }

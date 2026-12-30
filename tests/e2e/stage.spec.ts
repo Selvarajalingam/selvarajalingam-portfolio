@@ -66,7 +66,7 @@ test("reduced motion gives a still page with nothing hidden", async ({ page }) =
   await page.goto("/");
   await expect(page.locator("html")).not.toHaveClass(/flow/);
   await expect(page.locator("#teach")).toHaveCSS("background-color", "rgb(20, 49, 42)");
-  await expect(page.locator(".path svg")).toBeHidden();
+  await expect(page.locator(".path > svg")).toBeHidden();
   await expect(page.locator(".panel .reveal").first()).toHaveCSS("clip-path", "none");
   await page.getByRole("link", { name: "All ten projects" }).click();
   await expect(page).toHaveURL("/work");
@@ -85,12 +85,14 @@ test("the menu closes with its opening animation in reverse", async ({ page }) =
   for (const how of ["button", "escape", "link"]) {
     await page.getByRole("button", { name: "Open menu" }).click();
     await expect.poll(() => dialog.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
+    // Record it in the page: a busy machine can finish the whole animation before the test looks.
+    await dialog.evaluate((el) => { const menu = el as HTMLDialogElement; delete menu.dataset.shrunk; const animate = HTMLElement.prototype.animate; menu.animate = (...args) => { const animation = animate.apply(menu, args); animation.addEventListener("finish", () => { menu.dataset.shrunk = String(menu.open); }); return animation; }; });
     if (how === "button") await page.getByRole("button", { name: "Close menu" }).click();
     else if (how === "escape") await page.keyboard.press("Escape");
     else await dialog.getByRole("link", { name: "Work", exact: true }).click();
-    // Still open and shrinking, rather than gone at once.
-    expect(await dialog.evaluate((el) => (el as HTMLDialogElement).open && el.getAnimations().length > 0), how).toBe(true);
     await expect(dialog).not.toBeVisible();
+    // It finished shrinking while still open, rather than vanishing at once.
+    await expect(page.locator("#site-menu"), how).toHaveAttribute("data-shrunk", "true");
   }
   await expect(page).toHaveURL("/work");
   await expect(page.locator("body")).not.toHaveCSS("overflow-y", "hidden");
@@ -110,4 +112,24 @@ test("menu contains focus, closes on Escape and restores scrolling", async ({ pa
   await trigger.click();
   await dialog.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/about"); await expect(dialog).not.toBeVisible();
+});
+
+test("text never runs through the header while a page scrolls under it", async ({ page }) => {
+  for (const path of ["/", "/work", "/about", "/work/research-hub"]) {
+    await page.goto(path); await expect(page.locator("html")).toHaveClass(/flow/);
+    const title = path === "/" ? ".hero-top" : "main h1";
+    // Bring the first line of the title level with the header.
+    await page.evaluate((selector) => { const text = document.querySelector(selector)!; window.scrollTo({ top: text.getBoundingClientRect().top + scrollY - 20, behavior: "instant" }); }, title);
+    await expect.poll(() => page.evaluate((selector) => {
+      const backing = Number(getComputedStyle(document.querySelector(".site-header")!, "::before").opacity) > .95;
+      return backing || getComputedStyle(document.querySelector(selector)!).maskImage.includes("gradient");
+    }, title), { message: path }).toBe(true);
+  }
+  await page.goto("/"); await expect(page.locator(".hero-top")).toHaveCSS("mask-image", "none");
+});
+
+test("the header takes the colours of the next-project block passing beneath it", async ({ page }) => {
+  await page.goto("/work/research-hub"); await expect(page.locator("html")).toHaveClass(/flow/);
+  await scrollTo(page, ".next", .1);
+  await expect.poll(() => page.locator(".site-header").evaluate((el) => getComputedStyle(el, "::before").opacity)).toBe("0");
 });
