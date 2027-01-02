@@ -26,11 +26,10 @@ test("all ten project pages have metadata, honest content and ordered navigation
     await expect(page).toHaveTitle(`${project.title} | Selvarajalingam`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(project.title);
     await expect(page.locator(".case")).toHaveAttribute("data-template", project.featured ? "flagship" : "compact");
-    await expect(page.locator(".case-devices img")).toHaveCount("gallery" in project ? 1 : 0);
-    const pages = page.getByRole("navigation", { name: "Project navigation" });
-    await expect(pages.locator('[rel="prev"]')).toHaveCount(index > 0 ? 1 : 0);
-    if (index < projects.length - 1) await expect(pages.locator('[rel="next"]')).toHaveAttribute("href", `/work/${projects[index + 1]!.slug}`);
-    else await expect(pages.locator('[rel="next"]')).toHaveCount(0);
+    await expect(page.locator(".case-screens img")).toHaveCount("gallery" in project ? 1 : 0);
+    await expect(page.locator(".case-object img")).toHaveCount("gallery" in project ? 0 : 1);
+    await expect(page.locator('.case [rel="prev"]')).toHaveCount(index > 0 ? 1 : 0);
+    await expect(page.getByRole("navigation", { name: "Next project" }).getByRole("link")).toHaveAttribute("href", `/work/${projects[(index + 1) % projects.length]!.slug}`);
     await expect(page.getByRole("link", { name: /^Visit project/ })).toHaveCount("demoUrl" in project ? 1 : 0);
   }
   expect((await page.goto("/work/not-a-supplied-project"))?.status()).toBe(404);

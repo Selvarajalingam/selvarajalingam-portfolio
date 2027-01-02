@@ -30,7 +30,7 @@ export default function About() {
 
     <section className="ab-you" id="story" aria-labelledby="story-heading"><h2 className="sr-only" id="story-heading">Learning by doing. Sharing by teaching.</h2>
       <div className="ab-pin" {...board}>
-        <div className="ab-portrait">{about.portrait && <Image src={about.portrait.src} alt={about.portrait.alt} width={about.portrait.width} height={about.portrait.height} sizes="(max-width: 820px) 100vw, 42vw" />}</div>
+        <div className="ab-portrait">{about.portrait && <span data-fade=""><Image src={about.portrait.src} alt={about.portrait.alt} width={about.portrait.width} height={about.portrait.height} sizes="(max-width: 820px) 80vw, 42vw" quality={90} /></span>}</div>
         <div className="ab-says" data-fade="">{about.statements.map((line) => { const words = line.slice(0, -1).split(" "); const last = words.pop(); return <p key={line}>{words.join(" ")} <span className="end">{last}<i className="seat" aria-hidden="true" /></span><span className="sr-only">.</span></p>; })}</div>
       </div></section>
     <details className="ab-full"><summary>Read the full story</summary><div>{about.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></details>

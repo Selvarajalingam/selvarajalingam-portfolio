@@ -68,3 +68,21 @@ test("without WebGL the title is plain text", async ({ page }) => {
   await page.addInitScript(() => { const original = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) { return type.startsWith("webgl") ? null : (original as (...args: unknown[]) => unknown).call(this, type, ...rest); } as typeof original; });
   await page.goto("/about"); await expect(page.locator(".about")).toHaveClass(/ready/); await expect(page.locator("h1")).toHaveCSS("opacity", "1"); await expect(page.locator(".ab-hero")).not.toHaveClass(/solid/);
 });
+
+test("the portrait stands beside the words and never under them or the header", async ({ page }) => {
+  const phone = page.viewportSize()!.width < 821;
+  for (const [width, height] of phone ? [[320, 640], [390, 844], [820, 1180]] : [[1024, 768], [1280, 640], [1885, 925]]) {
+    await page.setViewportSize({ width: width!, height: height! }); await open(page); await go(page, await top(page, ".ab-you") + 20);
+    const portrait = page.getByRole("img", { name: /^Selvarajalingam/ }); await expect(portrait).toBeInViewport(); await expect(portrait).toHaveCSS("filter", "brightness(1)");
+    const overlap = await page.evaluate(() => { const box = document.querySelector(".ab-portrait img")!.getBoundingClientRect(); return [...document.querySelectorAll(".ab-says p")].some((line) => { const range = document.createRange(); range.selectNodeContents(line); const text = range.getBoundingClientRect(); return text.left < box.right && text.top < box.bottom; }); });
+    expect(overlap, `${width}x${height}`).toBe(false); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+test("a study title never runs into the words beside it", async ({ page }) => {
+  await open(page);
+  for (let i = 0; i < 4; i++) {
+    const row = page.locator(".ab-study li").nth(i); await row.evaluate((el) => { const box = el.getBoundingClientRect(); window.scrollTo({ top: box.top + scrollY - innerHeight / 2 + box.height / 2, behavior: "instant" }); }); await expect(row).toHaveClass(/on/);
+    await expect.poll(() => row.evaluate((el) => { const range = document.createRange(); range.selectNodeContents(el.querySelector("b")!); return range.getBoundingClientRect().right <= el.querySelector("p")!.getBoundingClientRect().left; })).toBe(true);
+  }
+});

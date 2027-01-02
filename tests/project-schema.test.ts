@@ -1,6 +1,8 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { content } from "@/lib/content";
 import { architectureSchema, projectSchema, portfolioSchema } from "@/lib/content/schema";
+import { projectObjects } from "@/components/projects/project-object";
 import { loadProjectNarrative } from "@/lib/content/project-narratives";
 
 const testGraph = { approval: "approved", summary: "Test-only approved graph fixture", nodes: [{ id: "first", label: "First test node" }, { id: "second", label: "Second test node" }], edges: [{ from: "first", to: "second", label: "Test connection" }] };
@@ -33,6 +35,14 @@ describe("project editorial boundaries", () => {
   it("builds the four actual narratives and keeps limited secondary records compact", () => {
     expect(content.projects.filter((project) => project.featured).map((project) => loadProjectNarrative(project).length).every((length) => length >= 5)).toBe(true);
     expect(content.projects.filter((project) => !project.featured).every((project) => loadProjectNarrative(project).length === 0)).toBe(true);
+  });
+  it("shows something on every project page, in few words", () => {
+    for (const project of content.projects) {
+      if (!project.gallery) { expect(projectObjects[project.slug], project.slug).toBeTruthy(); for (const file of [".webp", ".bin", "-small.bin"]) expect(existsSync(`public/assets/work/${project.slug}${file}`), project.slug + file).toBe(true); }
+      const words = [project.summary, project.statement, project.role, project.status, ...project.features ?? [], ...project.technologies].join(" ").split(/\s+/).length;
+      expect(words, project.slug).toBeLessThan(95); expect(Boolean(project.features)).toBe(project.featured);
+    }
+    expect(projectSchema.safeParse({ ...content.projects[0]!, statement: undefined }).success).toBe(false);
   });
   it("keeps unknown secondary technologies and missing links absent", () => {
     for (const slug of ["sentiment-analysis", "phishing-detection", "diwali-sales-analysis"]) expect(content.projects.find((project) => project.slug === slug)?.technologies).toEqual([]);

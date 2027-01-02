@@ -16,9 +16,11 @@ describe("page colours", () => {
     expect(groundForPath("/about")).toBe(grounds.board);
     expect(groundForPath("/ventures/cloudapex")).toBe(grounds.lacquer);
     expect(groundForPath("/work/research-hub").bg).toBe(projectGrounds["research-hub"]!.bg);
-    expect(groundForPath("/work/duo-chat")).toBe(grounds.steel);
+    expect(groundForPath("/work/duo-chat")).toBe(projectGrounds["duo-chat"]);
+    expect(groundForPath("/work")).toBe(grounds.steel);
   });
-  it("has a colour for every flagship project", () => {
-    for (const project of content.projects.filter((record) => record.featured)) expect(projectGrounds[project.slug]).toBeDefined();
+  it("has a colour of its own for every project", () => {
+    for (const project of content.projects) expect(projectGrounds[project.slug], project.slug).toBeDefined();
+    expect(new Set(Object.values(projectGrounds).map((ground) => ground.bg)).size).toBe(content.projects.length);
   });
 });

@@ -62,7 +62,8 @@ export const projectSchema = z.strictObject({
   updatedAt: z.iso.date().optional(),
   demoUrl: httpsUrl.optional(),
   repositoryUrl: httpsUrl.optional(),
-  overview: text.optional(),
+  statement: text.max(130),
+  features: z.array(text.max(32)).min(1).optional(),
   gallery: z.array(projectImageSchema).min(1).optional(),
   architecture: architectureSchema.optional(),
 }).superRefine((project, ctx) => {

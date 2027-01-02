@@ -7,7 +7,7 @@
     "Product thinking connects these interests: understanding a problem, considering the people using the software, and bringing design and development together."
   ],
   "statements": ["I learn beyond the curriculum.", "I teach what I practise.", "I build for the people using it."],
-  "portrait": null,
+  "portrait": { "src": "/assets/about/portrait.webp", "alt": "Selvarajalingam smiling, in round glasses and a dark green shirt", "width": 1086, "height": 1448 },
   "education": [
     { "short": "M.E", "field": "M.E Computer Science and Engineering (AIML)", "institution": "RVS College of Engineering and Technology", "period": "2026 to present" },
     { "short": "B.Tech", "field": "B.Tech Artificial Intelligence and Data Science", "institution": "Rathinam Technical Campus", "period": "2020 to 2024" }

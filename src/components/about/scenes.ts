@@ -48,6 +48,8 @@ export function runScenes(root: HTMLElement, still: boolean) {
     const box = you.getBoundingClientRect(); if (box.top > 1.5 * innerHeight || box.bottom < -innerHeight) return;
     const along = clamp(-box.top / (box.height - innerHeight)); const next = Math.min(says.length - 1, Math.floor(along * 3.15));
     if (next !== said) { said = next; says.forEach((line, i) => line.classList.toggle("on", i === said)); }
+    // The lamp comes up on him as the section arrives.
+    portrait.style.setProperty("--lit", still ? "1" : (.3 + .7 * ease(clamp(1.12 - box.top / innerHeight))).toFixed(3));
     portrait.style.setProperty("--lx", `${(24 + 46 * along + (pointer.x - .5) * 14 * pointer.on).toFixed(1)}%`); portrait.style.setProperty("--ly", `${(26 + 16 * Math.sin(along * 3)).toFixed(1)}%`);
   }
 

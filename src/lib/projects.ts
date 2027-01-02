@@ -24,7 +24,8 @@ export function filterProjects<T extends ProjectSummary>(projects: readonly T[],
 
 export function getProjectNavigation(projects: readonly Project[], slug: string): { previous?: Project; next?: Project } {
   const index = projects.findIndex((project) => project.slug === slug);
-  return index < 0 ? {} : { previous: projects[index - 1], next: projects[index + 1] };
+  // After the last project comes the first one, so no page is a dead end.
+  return index < 0 ? {} : { previous: projects[index - 1], next: projects.length > 1 ? projects[(index + 1) % projects.length] : undefined };
 }
 
 export function getRelatedProjects(projects: readonly Project[], slug: string): Project[] {

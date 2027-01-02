@@ -11,12 +11,18 @@ export const grounds = {
 } as const satisfies Record<string, Ground>;
 export type GroundName = keyof typeof grounds;
 
-/** Each flagship project keeps one colour on the homepage panel, its case study and the transition between them. */
+/** Every project keeps one colour: on the homepage panel, on its own page and in every transition that leads to it. */
 export const projectGrounds: Record<string, Ground & { deep: string }> = {
   "research-hub": { bg: "#5a0b5c", ink: "#ffffff", mat: 2, deep: "#34033a" },
   "alumni-connect": { bg: "#143f6b", ink: "#ffffff", mat: 2, deep: "#08233f" },
   hearth: { bg: "#a7b8a1", ink: "#10241a", mat: 2, deep: "#8fa388" },
   waterbuddy: { bg: "#c3e6f1", ink: "#062b3a", mat: 2, deep: "#a5d6e6" },
+  "career-crafter": { bg: "#35221a", ink: "#ffffff", mat: 2, deep: "#20130d" },
+  "full-stack-todo": { bg: "#f2c14b", ink: "#080808", mat: 2, deep: "#e0ab2c" },
+  "duo-chat": { bg: "#0c4f4c", ink: "#ffffff", mat: 2, deep: "#06312f" },
+  "sentiment-analysis": { bg: "#eebfb6", ink: "#080808", mat: 2, deep: "#e0a499" },
+  "phishing-detection": { bg: "#15171b", ink: "#ffffff", mat: 2, deep: "#08090b" },
+  "diwali-sales-analysis": { bg: "#98340a", ink: "#ffffff", mat: 2, deep: "#6b2204" },
 };
 
 export function projectGround(slug: string): Ground { return projectGrounds[slug] ?? grounds.steel; }

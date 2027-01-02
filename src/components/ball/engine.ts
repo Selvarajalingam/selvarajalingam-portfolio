@@ -7,6 +7,7 @@ import { createRenderer, daylight, type FilmLight } from "./renderer";
  * forwards, backwards or from a deep link. Markup declares where it may rest:
  *   data-stop="title | dot"   a heading; the ball becomes its full stop
  *   data-stop="open"          a chapter opener; the ball floods the page with the chapter's colour
+ *   data-stop="next"          the end of a project; the ball floods the page with the next project's colour
  *   data-stop="connect"       the closing flood back to silver
  *   data-stop="panel"         a project panel; the ball takes a place in its drawing, then opens its screens
  *   data-stop="art"           a project drawing inside a case study
@@ -18,7 +19,7 @@ import { createRenderer, daylight, type FilmLight } from "./renderer";
  * `data-cover` marks a section that lies under the header with its own `data-bg` and `data-ink`; `data-fade` marks what must fade out just below the header.
  */
 type Point = { x: number; y: number; r: number };
-type Stop = { mat: number; from: number; to: number; at: () => Point; rests?: boolean; word?: HTMLElement; seat?: HTMLElement; floats?: boolean };
+type Stop = { mat: number; from: number; to: number; at: () => Point; rests?: boolean; word?: HTMLElement; seat?: HTMLElement; floats?: boolean; run?: number; below?: boolean };
 type Opener = { start: number; end: number; ground: Ground; letters?: HTMLElement[]; rise: number; risen: number; content?: HTMLElement; drawn?: number };
 type Rail = { el: HTMLElement; rows: HTMLElement[]; from: number; to: number; active?: HTMLElement | null };
 type Panel = { el: HTMLElement; reveal: HTMLElement | null; open: number; opened: number; ground: Ground; shown?: number };
@@ -65,6 +66,8 @@ export class BallEngine {
   private departing: { ground: Ground; from: Point; mat: number; started: number; done: (() => void) | null } | null = null;
   private header: HTMLElement | null = null; private fading: { el: HTMLElement; cut: number }[] = []; private blocks: { el: HTMLElement; ground: Ground }[] = []; private headerItems: HTMLElement[] = []; private chapters: HTMLAnchorElement[] = []; private lit: HTMLElement[] = [];
   private cleanup: (() => void)[] = [];
+  /** The scroll position at which the last row the ball stood on has left the screen. */
+  private leaves = -9e9;
   private seated: HTMLElement | null = null; private visiting = false;
 
   constructor(private el: StageElements, private still: boolean) {
@@ -115,12 +118,12 @@ export class BallEngine {
     this.width = document.documentElement.clientWidth; this.height = innerHeight; const H = this.height; const W = this.width;
     this.stops = []; this.openers = []; this.rails = []; this.panels = []; this.path = null; this.key = "";
     this.header = document.querySelector(".site-header"); this.headerItems = this.header ? all("[data-tint]", this.header) : [];
-    this.fading.forEach(({ el }) => { el.style.maskImage = ""; }); this.fading = this.still ? [] : all(".hero-top, .hero .word, .open > div, .panel-text, .next > span, .climb-last, .climb-row > div, [data-fade]").map((el) => ({ el, cut: 0 }));
-    this.blocks = all(this.still ? ".next" : ".next, .climb, [data-cover]").map((el) => ({ el, ground: readGround(el) })); const scene = document.querySelector(".climb");
+    this.fading.forEach(({ el }) => { el.style.maskImage = ""; }); this.fading = this.still ? [] : all(".hero-top, .hero .word, .open > div, .panel-text, .case-object, .case-story > *, .case-part, .case-screens, .climb-last, .climb-row > div, [data-fade]").map((el) => ({ el, cut: 0 }));
+    this.blocks = (this.still ? [] : all(".climb, [data-cover]")).map((el) => ({ el, ground: readGround(el) })); const scene = document.querySelector(".climb");
     this.chapters = all("[data-chapter]") as HTMLAnchorElement[]; this.lit = all(".lit");
     this.base = readGround(document.querySelector<HTMLElement>("main [data-ground]") ?? document.querySelector<HTMLElement>("[data-ground]"));
     if (this.hero && !this.hero.el.isConnected) this.hero = null;
-    let previous = this.base;
+    let previous = this.base; let changing = false; this.leaves = -9e9; // changing: the page has already taken the next project's colour
     const page = document.documentElement.scrollHeight - H;
     const push = (stop: Stop) => this.stops.push(stop);
     all("[data-stop]").forEach((el, index) => {
@@ -133,12 +136,13 @@ export class BallEngine {
       }
       if (kind === "dot" && seat) { const t = pageTop(seat); push({ mat, from: t - .7 * H, to: t - .22 * H, at: () => centre(seat), seat }); }
       else if (kind === "art" && seat) push({ mat, from: top - .45 * H, to: top + .35 * H, at: () => centre(seat) });
-      else if ((kind === "open" || kind === "connect") && seat) {
-        const end = top + el.offsetHeight - H; const connect = kind === "connect";
+      else if ((kind === "open" || kind === "connect" || kind === "next") && seat) {
+        const end = top + el.offsetHeight - H; const connect = kind !== "open";
         if (this.still) { push({ mat, from: top - .6 * H, to: top + .3 * H, at: () => centre(seat), rests: !connect, word, seat }); previous = ground; return; }
-        this.openers.push({ start: top - .02 * H, end: top + (connect ? .55 : .62) * H, ground, rise: top + .45 * H, risen: top + H,
+        const under = kind === "next"; // It starts below the last words of the page, so the ball waits until they have moved up.
+        this.openers.push({ start: top + (under ? .02 : -.02) * H, end: top + (connect ? .55 : .62) * H, ground, rise: top + .45 * H, risen: top + H,
           letters: connect ? undefined : all(".w b", el), content: connect ? el.firstElementChild as HTMLElement : undefined });
-        push({ mat: previous.mat, from: top - .12 * H, to: top + .04 * H, at: () => this.hold(), floats: true });
+        push({ mat: previous.mat, from: top + (under ? .02 : changing ? -.03 : -.12) * H, to: top + .04 * H, at: () => this.hold(), floats: true, below: under || changing, run: under ? clamp((top + .02 * H - this.leaves) / H, .14, .34) : changing ? .38 : .5 }); changing = under;
         push({ mat, from: top + .32 * H, to: top + .4 * H, at: () => this.hold() });
         push({ mat, from: top + (connect ? .75 : .98) * H, to: end + (connect ? .12 : .2) * H, at: () => centre(seat), rests: !connect, word, seat });
         previous = ground;
@@ -152,7 +156,7 @@ export class BallEngine {
         if (reveal && floor) push({ mat, from: natural + .8 * H, to: natural + 1.35 * H, at: () => centre(floor), rests: true });
       } else if (kind === "rail" && el.children.length) {
         const rows = [...el.children] as HTMLElement[]; const tall = el.offsetHeight; const r = clamp(W * .0125, 11, 20);
-        this.rails.push({ el, rows, from: top - .62 * H, to: top + tall - .4 * H });
+        this.leaves = top + tall; this.rails.push({ el, rows, from: top - (el.closest(".case") ? 1 : .62) * H, to: top + tall - (el.closest(".case") ? 0 : .4) * H });
         push({ mat, from: Math.min(top - .42 * H, page - 2), to: top + tall - .5 * H, at: () => {
           const box = el.getBoundingClientRect(); const at = this.height * .52; let row = rows.length - 1;
           for (let i = 0; i < rows.length; i++) if (rows[i]!.getBoundingClientRect().bottom > at) { row = i; break; }
@@ -225,10 +229,10 @@ export class BallEngine {
     let t = y >= b.from ? 1 : clamp((y - a.to) / (b.from - a.to)); if (this.still) t = t < .5 ? 0 : 1;
     const end = b.at(); let begin = t < 1 ? a.at() : end;
     // Over a long stretch the ball never crosses the reading: it leaves with one heading and comes in with the next.
-    if (t > 0 && t < 1 && b.from - a.to > .95 * H) {
+    if (t > 0 && t < 1 && (b.below || b.from - a.to > .95 * H)) {
       const gone = begin.y < -begin.r * 1.5;
       if (!gone) t = 0;
-      else if (b.floats) { begin = { x: end.x, y: H + end.r * 2, r: end.r }; t = clamp((y - (b.from - .5 * H)) / (.5 * H)); if (t === 0) t = 1e-6; }
+      else if (b.floats) { begin = { x: end.x, y: H + end.r * 2, r: end.r }; const run = (b.run ?? .5) * H; t = clamp((y - (b.from - run)) / run); if (t === 0) t = 1e-6; }
       else t = 1;
     }
     const e = ease(t);

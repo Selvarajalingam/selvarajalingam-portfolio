@@ -22,9 +22,10 @@ describe("project discovery", () => {
     expect(content.projects.every((project) => project.updatedAt === undefined)).toBe(true);
     expect(filterProjects(content.projects, { query: "", category: "All", technology: "All", sort: "updated" }).map((project) => project.slug)).toEqual(content.projects.map((project) => project.slug));
   });
-  it("provides bounded previous/next links and related records without the current project", () => {
+  it("leads from the last project back to the first and related records without the current project", () => {
     expect(getProjectNavigation(content.projects, "research-hub").previous).toBeUndefined();
-    expect(getProjectNavigation(content.projects, "diwali-sales-analysis").next).toBeUndefined();
+    expect(getProjectNavigation(content.projects, "diwali-sales-analysis").next?.slug).toBe("research-hub");
+    expect(getProjectNavigation(content.projects.slice(0, 1), "research-hub").next).toBeUndefined();
     expect(getRelatedProjects(content.projects, "research-hub").some((project) => project.slug === "research-hub")).toBe(false);
     expect(getProjectNavigation(content.projects, "missing")).toEqual({});
   });

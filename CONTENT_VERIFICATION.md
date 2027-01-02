@@ -21,7 +21,7 @@ This is an internal release gate. Mark an item verified only with source evidenc
 | Venture logos | Existing files said to exist | Obtain files and confirm usage |
 | Social URLs | Incomplete | Obtain exact links |
 | Resume | Not ready | Keep sample label until replaced |
-| Portrait | Not supplied | Never imply fictional portrait is user |
+| Portrait | Supplied by the owner 2 January 2027; the file says it was made with ChatGPT | Owner approved it for the About page. Still to confirm: that it was made from his own photo, and permission from whoever took that photo. Never call it a studio photo |
 | Project screenshots | Not supplied | Obtain approved, sanitised assets |
 | AWS/cloud resources | Links not supplied | Do not invent |
 | Lab experiments | None recalled/confirmed | Launch empty |

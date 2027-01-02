@@ -27,6 +27,8 @@ describe("About and Experience", () => {
     expect([...container.querySelectorAll(".ab-says p")].map((el) => el.textContent)).toEqual(about.statements);
     for (const paragraph of about.story) expect(screen.getByText(paragraph).closest("details")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/portrait/i);
+    const { portrait } = about; expect(portrait).not.toBeNull();
+    expect(screen.getByRole("img", { name: portrait!.alt })).toBeInTheDocument(); expect(readFileSync(`public${portrait!.src}`).subarray(8, 12).toString()).toBe("WEBP");
   });
   it("ships each object as frames that can be split without an index", () => {
     for (const name of ["ball", "bowl", "lens"]) {

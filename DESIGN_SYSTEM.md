@@ -13,7 +13,7 @@ Defined once in `src/lib/grounds.ts`. A ground is a flat background, an ink, and
 | lacquer | `#92000f` | `#ffffff` | Black lacquer | create, Ventures, Services |
 | night | `#000000` | `#ffffff` | Light | innovate, The Lab, 404 |
 
-Each flagship project also keeps one colour (`projectGrounds`) on its homepage panel, its case study and the transition between them. There is no light/dark switch: colour belongs to the chapter. `tests/grounds.test.ts` holds every ink above 7:1.
+Every project also keeps one colour (`projectGrounds`) on its homepage panel, its own page and every transition that leads to it. There is no light/dark switch: colour belongs to the chapter. `tests/grounds.test.ts` holds every ink above 7:1.
 
 ## Type
 Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using its weight and width axes. Display is set tight (-.045em to -.06em), sentence case, one colour. Skill weight carries meaning: bold is applied, regular is strengthening, light is learning, and the same is always said in words.
@@ -57,8 +57,17 @@ Light and form: one lamp, a few round objects, few words. No drawings, icons or 
 - The title is drawn as solid letters by `src/components/about/relief.ts`, lit live, with real shadows. The real heading stays in place under it. Without WebGL the plain title shows.
 - `src/components/about/scenes.ts` moves everything else from the scroll position and borrows the shared ball (`guest.ts`). The ball is always at one place: the title, a statement, a line of study, a project, the last word. It rolls or hops between them; it never drops in from nowhere and never crosses the pictures (`tests/e2e/about.spec.ts` checks this).
 - The toolkit is one wall of type; weight says how a skill is used. Which tools light up for a project comes from the skill's `context` in `site.json` and the project's `technologies`, so a new skill or project needs no code.
-- The statements, the study lines and the interests are in `src/content/about.json`. `portrait` is `null` until the owner supplies a photo; put it in `public/assets/about/` and fill in `src`, `alt`, `width` and `height`.
+- The statements, the study lines and the interests are in `src/content/about.json`. `portrait` is a cut-out with a transparent background, so the sitter stands in the page and the light moves behind him. To replace it, cut out the new photo, put it in `public/assets/about/` and fill in `src`, `alt`, `width` (at least 900) and `height` (at least 1200). `null` shows the light alone.
 - With reduced motion or without JavaScript nothing is pinned and every section is complete.
+
+### Project pages
+
+One colour, one object, few words. `src/app/(site)/work/[slug]/page.tsx` builds all ten from `projects/index.json`.
+
+- A project with approved screens (`gallery`) shows them large. Every other project has one filmed object in `public/assets/work/` (`<slug>.webp` is the finished picture, `<slug>.bin` and `<slug>-small.bin` the frames) and a line in `projectObjects`. A new project needs these three files, a colour in `projectGrounds` and a `statement`.
+- `project-scenes.tsx` plays a fifth of the movement when the page opens; the scroll does the rest. The object stands still while the words pass.
+- The end of a page is the next one: `data-stop="next"` makes the ball rise from below and flood the screen with the next project's colour. The section starts under the last words of the page, so no screen is empty. The last project leads to the first.
+- Without motion, or if the frames do not arrive, the finished picture stays.
 
 ### Intro film
 
@@ -68,7 +77,7 @@ Light and form: one lamp, a few round objects, few words. No drawings, icons or 
 - There is no skip button. Escape jumps to the landing. A slow device jumps there by itself, and if the film cannot start within five seconds the site opens without it.
 - Its code loads only when it is about to play. The ball uses the site's shader, compiled with `FILM` for the extra lighting.
 
-The header has no bar. On flat colour it gets a soft backing in the page colour; on the first screen, chapter words, project panels and the next-project block, text fades out just below it instead (`fading` in `engine.ts`). Add new full-bleed blocks to that list so text never runs through the header.
+The header has no bar. On flat colour it gets a soft backing in the page colour; on the first screen, chapter words, project panels and project pages, text fades out just below it instead (`fading` in `engine.ts`). Add new full-bleed blocks to that list so text never runs through the header.
 
 Reduced motion: no floods, no smooth scrolling, nothing pinned. Every section paints its own colour. Without JavaScript or WebGL, flat CSS full stops remain and all content reads normally.
 

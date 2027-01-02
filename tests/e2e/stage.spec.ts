@@ -115,7 +115,7 @@ test("menu contains focus, closes on Escape and restores scrolling", async ({ pa
 });
 
 test("text never runs through the header while a page scrolls under it", async ({ page }) => {
-  for (const path of ["/", "/work", "/about", "/work/research-hub"]) {
+  for (const path of ["/", "/work", "/about", "/work/research-hub", "/work/full-stack-todo"]) {
     await page.goto(path); await expect(page.locator("html")).toHaveClass(/flow/);
     const title = path === "/" ? ".hero-top" : "main h1";
     // Bring the first line of the title level with the header.
@@ -130,6 +130,8 @@ test("text never runs through the header while a page scrolls under it", async (
 
 test("the header takes the colours of the next-project block passing beneath it", async ({ page }) => {
   await page.goto("/work/research-hub"); await expect(page.locator("html")).toHaveClass(/flow/);
-  await scrollTo(page, ".next", .1);
+  await scrollTo(page, ".next-up", .95);
+  await expect(page.locator(".site-header [data-tint]").first()).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect.poll(() => channels(page)).toBe("rgb(20, 63, 107)");
   await expect.poll(() => page.locator(".site-header").evaluate((el) => getComputedStyle(el, "::before").opacity)).toBe("0");
 });
