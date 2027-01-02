@@ -30,14 +30,14 @@ Mona Sans only (`src/fonts/mona-sans.woff2`, SIL Open Font License 1.1), using i
 ## Motion
 `src/components/ball/engine.ts` derives everything from the scroll position; the list of `data-stop` values is at the top of that file. Internal links flood the screen with the next page's colour (`ball-stage.tsx`). Over long stretches of reading the ball leaves with one heading and arrives with the next, so it never crosses text or form fields.
 
-### Chalk drawings
+### Objects on the board
 
-In the teach chapter the board is drawn on while the page scrolls: a Python file, a cup of java and C, a class, a chalk sketch that becomes the finished Research Hub screens, ticks and open circles for finished and current study, and a strip of yellow paper that rolls out behind two phrases, the only colour on the board.
+In the teach chapter real-looking objects stand beside the steps, lit like the ones on the About page: three cloth books slide into a stack, a cradle of chalk balls swings, the Research Hub screens wake up, and small spheres show study. A fully lit sphere is finished, a partly lit one is current. A strip of yellow paper rolls out behind two phrases. No drawings, icons or third-party logos.
 
-- `ChalkDrawing` renders the strokes in `src/components/home/drawings.json`; `ChalkInk` draws everything marked `data-ink`. Without motion or JavaScript everything is simply there.
-- Drawings are decoration and hidden from assistive technology. The words beside them must say the same.
-- They sit in the space the ball's chalk line leaves free. After moving a step in `.path`, run `tests/e2e/chalk.spec.ts`, which checks that the line crosses nothing.
-- Do not redraw third-party logos.
+- `src/components/home/board-objects.tsx` holds the markup: always a finished picture, so everything is there without motion or JavaScript. `board-scenes.tsx` plays the filmed frames in `public/assets/teach/` over it as the page scrolls, and loads them only when they are near.
+- The scroll lifts the first ball of the cradle and lets it go; after that it swings by itself and comes to rest. Its file stores only the side that moves; frame 16 is the whole cradle at rest.
+- The spheres are decoration; the words beside them say the same.
+- The objects sit in the space the ball's chalk line leaves free. After moving a step in `.path`, run `tests/e2e/board.spec.ts`, which checks that the line crosses nothing.
 
 ### The climb
 
@@ -49,6 +49,16 @@ The Experience page opens on the journey as a staircase from 2020 to 2026, climb
 - For another year without a milestone, add a blank step to `score.ts`. For a new milestone, also add its entry to `timeline` and its slug to `src/lib/content/about.ts`.
 - The scene borrows the shared ball through `src/components/ball/guest.ts`, so there is still only one ball and one canvas.
 - The picture is hidden from assistive technology. The list after it carries the content, and is what everyone sees with reduced motion or without WebGL or JavaScript.
+
+### The About page
+
+Light and form: one lamp, a few round objects, few words. No drawings, icons or cards.
+
+- The title is drawn as solid letters by `src/components/about/relief.ts`, lit live, with real shadows. The real heading stays in place under it. Without WebGL the plain title shows.
+- `src/components/about/scenes.ts` moves everything else from the scroll position and borrows the shared ball (`guest.ts`). The ball is always at one place: the title, a statement, a line of study, a project, the last word. It rolls or hops between them; it never drops in from nowhere and never crosses the pictures (`tests/e2e/about.spec.ts` checks this).
+- The toolkit is one wall of type; weight says how a skill is used. Which tools light up for a project comes from the skill's `context` in `site.json` and the project's `technologies`, so a new skill or project needs no code.
+- The statements, the study lines and the interests are in `src/content/about.json`. `portrait` is `null` until the owner supplies a photo; put it in `public/assets/about/` and fill in `src`, `alt`, `width` and `height`.
+- With reduced motion or without JavaScript nothing is pinned and every section is complete.
 
 ### Intro film
 

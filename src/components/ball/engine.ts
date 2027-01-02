@@ -14,7 +14,8 @@ import { createRenderer, daylight, type FilmLight } from "./renderer";
  *   data-stop="path"          the chalk line the ball draws
  *   data-stop="light"         the ball follows the pointer and lights the words
  *   data-stop="foot"          the closing wordmark
- * A scene can also borrow the ball for as long as it is on screen (see guest.ts and the climb on the Experience page).
+ * A scene can also borrow the ball for as long as it is on screen (see guest.ts, the climb on the Experience page and the About page).
+ * `data-cover` marks a section that lies under the header with its own `data-bg` and `data-ink`; `data-fade` marks what must fade out just below the header.
  */
 type Point = { x: number; y: number; r: number };
 type Stop = { mat: number; from: number; to: number; at: () => Point; rests?: boolean; word?: HTMLElement; seat?: HTMLElement; floats?: boolean };
@@ -114,8 +115,8 @@ export class BallEngine {
     this.width = document.documentElement.clientWidth; this.height = innerHeight; const H = this.height; const W = this.width;
     this.stops = []; this.openers = []; this.rails = []; this.panels = []; this.path = null; this.key = "";
     this.header = document.querySelector(".site-header"); this.headerItems = this.header ? all("[data-tint]", this.header) : [];
-    this.fading.forEach(({ el }) => { el.style.maskImage = ""; }); this.fading = this.still ? [] : all(".hero-top, .hero .word, .open > div, .panel-text, .next > span, .climb-last, .climb-row > div").map((el) => ({ el, cut: 0 }));
-    this.blocks = all(this.still ? ".next" : ".next, .climb").map((el) => ({ el, ground: readGround(el) })); const scene = document.querySelector(".climb");
+    this.fading.forEach(({ el }) => { el.style.maskImage = ""; }); this.fading = this.still ? [] : all(".hero-top, .hero .word, .open > div, .panel-text, .next > span, .climb-last, .climb-row > div, [data-fade]").map((el) => ({ el, cut: 0 }));
+    this.blocks = all(this.still ? ".next" : ".next, .climb, [data-cover]").map((el) => ({ el, ground: readGround(el) })); const scene = document.querySelector(".climb");
     this.chapters = all("[data-chapter]") as HTMLAnchorElement[]; this.lit = all(".lit");
     this.base = readGround(document.querySelector<HTMLElement>("main [data-ground]") ?? document.querySelector<HTMLElement>("[data-ground]"));
     if (this.hero && !this.hero.el.isConnected) this.hero = null;
@@ -160,6 +161,7 @@ export class BallEngine {
           return { x: box.left + r + 2, y: next ? mix(middle, next.top + next.height / 2, travel) : middle, r };
         } });
       } else if (kind === "path") {
+        if (this.still) return; // Without motion there is no line to draw, so the ball stays at the full stop it is at.
         const line = el.querySelector<SVGPathElement>("path[data-line]"); const svg = el.querySelector("svg"); if (!line || !svg) return;
         const w = el.clientWidth; const h = el.clientHeight; const narrow = W < 821;
         const xs = narrow ? [.86, .9, .1, .14, .86, .5] : [.5, .78, .2, .24, .76, .5]; const ys = [0, .17, .47, .55, .8, 1];
@@ -242,8 +244,8 @@ export class BallEngine {
     /* a scene on the page has the ball */
     const visit: Visit | null = this.still ? null : guest.current?.(now) ?? null; let film: FilmLight | undefined;
     if (visit) { p = { x: visit.x, y: visit.y, r: visit.r }; from = visit.from; to = visit.to; blend = visit.mix; shadow = visit.shadow; film = visit.film; }
-    else if (this.visiting && !this.departing && !this.intro) { const r = Math.min(this.width, H) * .06; this.intro = { kind: "travel", started: now, from: { x: this.width * .5, y: -r * 1.5, r }, mat: 0 }; }
-    this.visiting = Boolean(visit);
+    else if (this.visiting && !guest.placed && !this.departing && !this.intro) { const r = Math.min(this.width, H) * .06; this.intro = { kind: "travel", started: now, from: { x: this.width * .5, y: -r * 1.5, r }, mat: 0 }; }
+    this.visiting = Boolean(visit); if (visit) this.spin = visit.spin;
     /* arriving and leaving */
     if (this.intro) {
       const q = clamp((now - this.intro.started - (this.intro.kind === "drop" ? 250 : 60)) / (this.intro.kind === "drop" ? 1250 : 850));

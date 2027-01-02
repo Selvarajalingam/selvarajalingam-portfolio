@@ -59,9 +59,9 @@ No authentic logo files are present. The four pages use plain text venture names
 | Asset | Origin | Status |
 |---|---|---|
 | `public/assets/projects/research-hub/devices.webp`, `public/assets/projects/alumni-connect/devices.webp` | Unbranded showcase images supplied by the owner on 27 December 2026; devices cut out of their backgrounds | Approved by the owner |
-| `public/assets/projects/research-hub/sketch.webp` | Chalk outline traced in code from the owner-supplied Research Hub image above, 29 December 2026. No Rathinam branding. | Used on the homepage |
-| `public/assets/textures/chalk.webp` | Chalk grain generated in code for this project, 29 December 2026. | Used on the homepage |
+| `public/assets/teach/{books,cradle,sphere-lit,sphere-half}.webp`, `{books,cradle}.bin`, `{books,cradle}-small.bin` and `sphere.bin` | Three books, a cradle of chalk balls and a chalk sphere, modelled and rendered in Blender for this project, 31 December 2026. The titles are plain text in the site font; no logos or stock models. The `.bin` files hold WebP frames one after another. | Used on the homepage |
+| `public/assets/teach/screens-off.webp` | The owner-supplied Research Hub image above with its two screens darkened in code, 31 December 2026. No Rathinam branding. | Used on the homepage |
 | `public/assets/textures/paper.webp` | Paper grain generated in code for this project, 30 December 2026. | Used on the homepage |
-| `src/components/home/drawings.json` | Chalk drawings of a Python file, a cup of java, the letter C, a class and the status marks. Original, drawn in code for this project, 29 December 2026. No third-party logos. | Used on the homepage |
+| `public/assets/about/{ball,bowl,lens}.webp` and `.bin` | A football, a lacquer bowl and a camera lens, modelled and rendered in Blender for this project, 30 December 2026. No club badges, brands or stock models. The `.bin` files hold the 22 frames of each scene as WebP images one after another. | Used on About |
 | `public/assets/resume/sample.pdf` | Placeholder made from this repository's own content, marked as a sample on the page | Replace |
 | `src/fonts/mona-sans.woff2` | Mona Sans, SIL Open Font License 1.1 (`src/fonts/OFL-Mona-Sans.txt`) | Licensed |

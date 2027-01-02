@@ -13,10 +13,13 @@ describe("homepage", () => {
   it("uses the confirmed flagship order and shows only the approved screens", () => {
     const { container } = render(<Home />);
     expect(screen.getAllByRole("article").map((el) => el.querySelector("h3")?.textContent)).toEqual(["Research Hub", "Alumni Connect", "Hearth", "WaterBuddy"]);
-    // One on the board in the teach chapter, sketched in chalk first, then one for each project.
-    expect([...container.querySelectorAll("img")].map((image) => image.getAttribute("alt")?.split(" on ")[0])).toEqual(["Research Hub", "Research Hub shown", "Alumni Connect shown"]);
+    // On the board in the teach chapter first, then one for each project. The sleeping screens and the spheres are decoration.
+    expect([...container.querySelectorAll("img")].map((image) => image.getAttribute("alt")).filter(Boolean).map((alt) => alt!.split(" on ")[0])).toEqual(["Three cloth-bound books: Python, Java and C", "Five chalk balls hanging side by side in a steel frame", "Research Hub", "Research Hub shown", "Alumni Connect shown"]);
     expect(container.querySelectorAll(".path li")).toHaveLength(3);
-    for (const drawing of container.querySelectorAll(".drawing")) expect(drawing).toHaveAttribute("aria-hidden", "true");
+  });
+  it("lights a sphere fully only for finished study", () => {
+    const { container } = render(<Home />);
+    expect([...container.querySelectorAll(".facts > div")].map((row) => [row.querySelector("dt")!.textContent!.split(" ")[0], row.querySelector<HTMLElement>("[data-reel]")!.dataset.to])).toEqual([["M.E", "7"], ["B.Tech", "14"], ["AWS", "7"], ["HTML,", "14"]]);
   });
   it("qualifies the AWS pursuit and keeps the Lab honest", () => {
     const { container } = render(<Home />);

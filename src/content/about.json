@@ -6,9 +6,11 @@
     "Teaching and building now sit alongside each other in my work. I share technical knowledge through training, mentoring and project guidance, while continuing to develop applications independently.",
     "Product thinking connects these interests: understanding a problem, considering the people using the software, and bringing design and development together."
   ],
+  "statements": ["I learn beyond the curriculum.", "I teach what I practise.", "I build for the people using it."],
+  "portrait": null,
   "education": [
-    { "field": "M.E Computer Science and Engineering (AIML)", "institution": "RVS College of Engineering and Technology", "period": "2026 to present" },
-    { "field": "B.Tech Artificial Intelligence and Data Science", "institution": "Rathinam Technical Campus", "period": "2020 to 2024" }
+    { "short": "M.E", "field": "M.E Computer Science and Engineering (AIML)", "institution": "RVS College of Engineering and Technology", "period": "2026 to present" },
+    { "short": "B.Tech", "field": "B.Tech Artificial Intelligence and Data Science", "institution": "Rathinam Technical Campus", "period": "2020 to 2024" }
   ],
   "timeline": [
     { "slug": "btech", "year": "2020", "period": "2020 to 2024", "title": "B.Tech Artificial Intelligence and Data Science", "organisation": "Rathinam Technical Campus", "short": "B.Tech" },

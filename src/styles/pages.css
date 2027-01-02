@@ -45,14 +45,6 @@
 .next:focus-visible { outline-offset: -10px; }
 .prev-row { padding: 0 var(--g); margin-top: clamp(56px, 7vw, 110px); display: flex; flex-wrap: wrap; gap: 0 28px; }
 
-/* Skills with their context */
-.skills { margin-top: clamp(48px, 6vw, 96px); display: grid; gap: clamp(44px, 5vw, 84px); }
-.skills > section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; }
-.skills h3 { grid-column: 1 / 5; margin: 0; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.2; letter-spacing: -.02em; font-weight: 560; }
-.skills ul { grid-column: 5 / 13; }
-.skills li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rule); }
-.skills .name { font-size: clamp(24px, 2.7vw, 44px); line-height: 1.05; letter-spacing: -.035em; }
-
 /* Services */
 .offers { margin-top: 0; }
 .offers details { border-top: 1px solid var(--rule); } .offers details:last-child { border-bottom: 1px solid var(--rule); }
@@ -84,7 +76,6 @@
 .lab-article section { padding-top: 64px; max-width: 760px; } .lab-article h2 { font-size: clamp(28px, 3.4vw, 56px); letter-spacing: -.04em; line-height: 1; font-weight: 560; margin: 0 0 18px; }
 
 /* Resume, privacy, 404 */
-.resume { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 24px; align-items: end; }
 .privacy section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px 24px; padding-top: clamp(44px, 5vw, 80px); }
 .privacy h2 { grid-column: 1 / 7; margin: 0; font-size: clamp(26px, 2.7vw, 44px); line-height: 1.04; letter-spacing: -.038em; font-weight: 560; }
 .privacy section > div { grid-column: 7 / 13; display: grid; gap: 1em; max-width: 62ch; }
@@ -92,8 +83,8 @@
 
 @media (max-width: 820px) {
   .page-top .side, .lab-top .side { margin-left: 0; }
-  .case-facts, .legend, .resume, .lab-filters, .lab-grid { grid-template-columns: 1fr; }
-  .case-section > h2, .case-section > div, .skills h3, .skills ul, .offer ul, .offer a, .privacy h2, .privacy section > div { grid-column: 1 / -1; }
-  .offer a { order: 2; } .skills li { grid-template-columns: 1fr; }
+  .case-facts, .legend, .lab-filters, .lab-grid { grid-template-columns: 1fr; }
+  .case-section > h2, .case-section > div, .offer ul, .offer a, .privacy h2, .privacy section > div { grid-column: 1 / -1; }
+  .offer a { order: 2; }
   .finder .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--g) * -1); padding: 4px var(--g); scrollbar-width: none; } .chips button { flex: none; }
 }

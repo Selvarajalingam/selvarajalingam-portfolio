@@ -12,8 +12,8 @@ import { Chapter } from "@/components/layout/chapter";
 import { Closing } from "@/components/layout/closing";
 import { Dot, External } from "@/components/type/words";
 import { Hero } from "@/components/home/hero";
-import { ChalkDrawing, Highlighted } from "@/components/home/chalk-drawing";
-import { ChalkInk } from "@/components/home/chalk-ink";
+import { Highlighted, StudySphere } from "@/components/home/board-objects";
+import { BoardScenes } from "@/components/home/board-scenes";
 import { ChalkJourney } from "@/components/home/chalk-journey";
 import { Kit } from "@/components/home/kit";
 import { ProjectPanel } from "@/components/projects/project-panel";
@@ -26,13 +26,13 @@ export default function Home() {
   return <div className="has-chapters"><PageStructuredData path="/" />
     <Hero />
 
-    <ChalkInk />
+    <BoardScenes />
     <Chapter id="teach" ground="board" />
     <div {...groundProps(grounds.board)}>
       <section className="sec grid12" id="introduction"><Dot>{home.introduction.heading}</Dot><p className="lead-copy side">{home.introduction.body}</p></section>
       <section id="journey" aria-label="My journey"><ChalkJourney steps={home.journey} /></section>
       <section className="sec" id="learning"><Dot>{about.headline}</Dot>
-        <dl className="facts">{about.education.map((entry) => <div key={entry.field}><dt><ChalkDrawing name={entry.period.endsWith("present") ? "doing" : "done"} />{entry.field}</dt><dd>{entry.institution}</dd><dd>{entry.period}</dd></div>)}<div><dt><ChalkDrawing name="doing" />{about.cloudLearning.title}</dt><dd>{about.cloudLearning.status}</dd></div><div><dt><ChalkDrawing name="done" />{about.coursework.subject}</dt><dd>{about.coursework.platform}, {about.coursework.status.toLowerCase()}</dd></div></dl>
+        <dl className="facts">{about.education.map((entry) => <div key={entry.field}><dt><StudySphere finished={!entry.period.endsWith("present")} />{entry.field}</dt><dd>{entry.institution}</dd><dd>{entry.period}</dd></div>)}<div><dt><StudySphere finished={false} />{about.cloudLearning.title}</dt><dd>{about.cloudLearning.status}</dd></div><div><dt><StudySphere finished />{about.coursework.subject}</dt><dd>{about.coursework.platform}, {about.coursework.status.toLowerCase()}</dd></div></dl>
         <p className="say">{home.introduction.philosophy.split(/(learning continuously|sharing knowledge)/).map((part, i) => i % 2 ? <Highlighted key={part}>{part}</Highlighted> : part)}</p><p className="after"><Link className="go" href="/experience">See my journey, step by step</Link></p><p className="after"><Link className="go" href="/about">More about me</Link></p></section>
     </div>
 

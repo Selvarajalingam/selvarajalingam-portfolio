@@ -47,7 +47,7 @@ test("everything reads without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("heading", { name: "Room for the next idea." })).toBeVisible();
   await page.getByRole("navigation", { name: "Site navigation" }).getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
-  await expect(page.locator(".skills section")).toHaveCount(7);
+  await expect(page.locator(".kit-wall li")).toHaveCount(25); await expect(page.getByRole("heading", { level: 1 })).toBeVisible(); await expect(page.getByRole("img", { name: "A camera lens" })).toBeVisible();
   await page.goto("http://127.0.0.1:3100/work"); await expect(page.locator(".project-rows > li")).toHaveCount(10);
   await page.getByRole("link", { name: "Research Hub", exact: true }).click();
   await expect(page.getByText("Booking requests and approvals", { exact: true })).toBeVisible();

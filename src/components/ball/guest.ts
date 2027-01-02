@@ -8,5 +8,8 @@ import type { FilmLight } from "./renderer";
 export type Visit = { x: number; y: number; r: number; from: number; to: number; mix: number; shadow: number; ground: Ground; spin: number[]; film: FilmLight; clip: number; flood: Flood | null };
 export type Flood = { x: number; y: number; reach: number; ink: string };
 
-/** A scene that borrows the ball while it is on screen. The engine calls it once a frame; null gives the ball back. */
-export const guest: { current: ((now: number) => Visit | null) | null } = { current: null };
+/**
+ * A scene that borrows the ball while it is on screen. The engine calls it once a frame; null gives the ball back.
+ * `placed` says the scene has already put the ball where the page wants it, so the engine does not bring it in from above.
+ */
+export const guest: { current: ((now: number) => Visit | null) | null; placed: boolean } = { current: null, placed: false };
